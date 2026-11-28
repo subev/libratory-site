@@ -11,6 +11,7 @@ const FOOT = [
   { href: "/documents/", label: "Documents" },
   { href: "/languages/", label: "Languages" },
   { href: "/articles/", label: "Articles" },
+  { href: "/reader/", label: "Libratory Reader" },
   { href: "/mac/", label: "For your Mac", id: "download" },
   { href: "/reader/privacy/", label: "Privacy" },
   { href: "/reader/support/", label: "Support" },

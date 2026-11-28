@@ -10,6 +10,8 @@ const NAV = [
 ];
 
 const FOOT = [
+  { href: "/presets/", label: "Reading presets" },
+  { href: "/translations/", label: "Read in two languages" },
   { href: "/mac/", label: "Desktop app" },
   { href: REPO, label: "GitHub" },
   { href: "/reader/privacy/", label: "Privacy" },
