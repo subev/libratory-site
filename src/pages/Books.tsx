@@ -16,7 +16,7 @@ export function Books() {
   return (
     <Landing
       long
-      headline="You already bought the book. Why are you paying again to hear it?"
+      headline="Photograph a chapter. Hear it in the book’s own words."
       line="It's on your shelf. It's yours. Nobody said eyes only."
       free="Free. No account. Works without internet."
       demo="books"

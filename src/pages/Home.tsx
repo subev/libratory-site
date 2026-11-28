@@ -53,8 +53,8 @@ const DOORS = [
 export function Home() {
   return (
     <Landing
-      headline="Make a book as hard to put down as your phone."
-      line="Your phone holds you with a voice and words that light up. Libratory gives the same two things to what you chose to read."
+      headline="Listen to a PDF with the words lit on the page."
+      line="Hear the page as written, listen to its key takeaways, or follow the original and its translation on one screen."
       free="Listening is free."
       demo="home"
       capture={{ src: "/demos/verse-rhymed.webp", alt: "Nekrasov’s poem «Пьяница» in old Russian type open in Libratory, the key line «Идешь, какъ обезславленный» strongly underlined and the lines around it lightly, and under it the Rhymed English verse pane, “Grows paler still, and wan within. Down-trodden, crushed, with drooping head”, with “Down” lit.", focus: "0%", plain: { width: 1170, height: 1596 } }}

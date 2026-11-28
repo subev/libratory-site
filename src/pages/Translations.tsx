@@ -20,7 +20,7 @@ export function Translations() {
   return (
     <Landing
       long
-      headline="A translation you can't check is a rumour."
+      headline="Hear a sentence in two languages. Follow it in both."
       line="Your page and its translation together. The sentence you hear lights in both languages, and so does the word being spoken."
       free="Listening to the original is free. No account."
       demo="translations"
