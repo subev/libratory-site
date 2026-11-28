@@ -16,7 +16,7 @@ export function Study() {
   return (
     <Landing
       long
-      headline="Listen to a research paper with its figures in view."
+      headline="You've read it four times. Maybe you're a listener."
       line="Hear the page read to you. Then hear it explained like you're ten, or boiled down to what matters."
       free="Reading aloud is free. No account."
       demo="study"

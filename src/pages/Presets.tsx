@@ -31,7 +31,7 @@ export function Presets() {
   return (
     <Landing
       long
-      headline="Hear the key takeaways. See the lines they came from."
+      headline="Don't trust a summary. Watch where it comes from."
       line="Hear the page told another way, in a pane under it. While the voice reads, the page underlines the lines each part comes from and lights the key words."
       free="Reading the page as printed is free. No account."
       demo="presets"
