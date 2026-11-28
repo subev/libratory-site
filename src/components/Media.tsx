@@ -97,7 +97,7 @@ export function HeroMedia({ name, capture, clip, pair }: { name: string; capture
           style={{ aspectRatio: CROP, objectPosition: `center ${capture.focus}` }}
           className={`${crop} border border-edge object-cover`}
         />
-        {frame(<img src={capture.src} alt="" width={1170} height={2532} className="size-full object-cover" />)}
+        {frame(<img src={capture.src} alt={capture.alt} width={1170} height={2532} className="size-full object-cover" />)}
       </div>
     );
   }
