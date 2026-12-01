@@ -1,12 +1,12 @@
-import { GERMAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "../components/clips.ts";
+import { RABBIT_BULGARIAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "../components/clips.ts";
 import type { Clip, ClipPairing } from "../components/Media.tsx";
 import type { Copy } from "../languages.ts";
 
-// The clips are in English, German and Russian; each says so in words beside it
+// Each clip says in words beside it which languages it is in
 const labelled = (clip: Clip | undefined, label: string) => (clip ? { ...clip, label } : undefined);
 
 const CAPITAL_CLIP = labelled(SIMPLE_CLIP, "Страница от „Капиталът“ на Маркс на английски: памукът, купен за 100 лири и продаден за 110, обяснен на английски като на петгодишно дете в панела под страницата, ключовите фрази подчертани, 30 секунди със звук");
-const JAKOB_CLIP = labelled(GERMAN_CLIP, "Немска читанка за начинаещи от 1908 г., прочетена на немски и после на английски, всяка дума осветена заедно с превода си, 21 секунди със звук");
+const RABBIT_CLIP = labelled(RABBIT_BULGARIAN_CLIP, "Страница от „Алиса в Страната на чудесата“ в издание от 1872 г., прочетена на английски и после на български, всяка дума осветена заедно с превода си, 41 секунди със звук");
 const WORD_CLIP = labelled(LITERAL_CLIP, "Страница от Некрасов, прочетена на руски и после дума по дума на английски, всяка дума осветена заедно с превода си, 34 секунди със звук");
 const VERSE = labelled(VERSE_CLIP, "Същата страница от Некрасов, чута като римуван английски стих в панела под нея, ключовите редове подчертани на страницата, 35 секунди със звук");
 const PAIR: ClipPairing | undefined = VERSE_PAIR && WORD_CLIP && VERSE
@@ -14,7 +14,7 @@ const PAIR: ClipPairing | undefined = VERSE_PAIR && WORD_CLIP && VERSE
   : undefined;
 
 const CAPITAL_ALT = "Страница от „Капиталът“ на Маркс, отворена в Libratory: „resold for £100+£10 or £110“ е подчертано силно, редовете около него леко, а под нея панелът „Обясни го на петгодишно дете“ гласи „A man buys cotton for 100 pounds. Later he sells it for 110 pounds.“ и думата „Later“ свети.";
-const GERMAN_ALT = "Немска читанка за начинаещи от 1908 г., на готически шрифт, отворена в Libratory: в първото изречение свети „ein Mann“, а под него, в английския превод „Once upon a time there was a man“, свети „man“.";
+const RABBIT_ALT = "Страница от „Алиса в Страната на чудесата“ от 1872 г., отворена в Libratory: изречението за Белия заек е осветено на английски и свети думата „her“, а под страницата е българският превод, в който е подчертано „покрай нея се затича“.";
 
 export const bg: Copy = {
   chrome: {
@@ -53,11 +53,11 @@ export const bg: Copy = {
         title: "Страницата и преводът ѝ, осветени заедно.",
         body: "Изречението, което чувате, свети и на двата езика, а изговаряната дума светва и в превода. Научавате думата там, където сте я срещнали.",
         note: "Двуезичните книги идват с приложението. Преводът на ваши текстове става онлайн и използва кредит.",
-        caption: "Във видеото: немски текст, чут на немски, с английски превод под него.",
-        src: "/demos/german-reader.webp",
-        alt: GERMAN_ALT,
-        plain: { width: 1170, height: 1620 },
-        clip: JAKOB_CLIP,
+        caption: "Във видеото: английска книга, чута на английски, с български превод под нея.",
+        src: "/clips/rabbit-bulgarian-poster.webp",
+        alt: RABBIT_ALT,
+        plain: { width: 1080, height: 1920 },
+        clip: RABBIT_CLIP,
         href: "/bg/translations/",
         more: "Преводи",
       },
@@ -117,21 +117,15 @@ export const bg: Copy = {
     line: "Изречение на чужд език и под него преводът му на български, чути и прочетени заедно. Изречението, което чувате, свети и на двата езика, както и думата, която се изговаря.",
     free: "Слушането на оригинала е безплатно. Без акаунт.",
     hero: {
-      capture: { src: "/demos/german-reader.webp", alt: GERMAN_ALT, focus: "0%", plain: { width: 1170, height: 1620 } },
-      clip: JAKOB_CLIP,
-      caption: "Във видеото: немски текст, чут на немски, с английски превод под него. Пример с български е по-долу.",
+      capture: { src: "/clips/rabbit-bulgarian-poster.webp", alt: RABBIT_ALT, focus: "0%", plain: { width: 1080, height: 1920 } },
+      clip: RABBIT_CLIP,
+      caption: "Във видеото: английска книга, чута на английски, с български превод под нея.",
     },
     columns: [
-      { title: "И двата светят.", body: "Оригиналът отгоре, преводът под него. Докато гласът чете, изречението и думата светват и в двата текста, така че „Mann“ и „човек“ се намират." },
+      { title: "И двата светят.", body: "Оригиналът отгоре, преводът под него. Докато гласът чете, изречението и думата светват и в двата текста, така че „Rabbit“ и „заек“ се намират." },
       { title: "Ред по ваш избор.", body: "Първо оригиналът, после преводът, или обратно, или само единият. Докоснете дума на другия език, за да чуете изречението на него." },
       { title: "Вашите страници.", body: "PDF, EPUB или снимка на писмото, което е дошло по пощата. Или започнете с двуезична книга, която идва с приложението." },
     ],
-    example: {
-      title: "Едно изречение от немска читанка от 1908 г.",
-      printed: { label: "На страницата, на немски", text: "Es war einmal ein Mann, der Mann war gut, der Mann hieß Jakob." },
-      explained: { label: "Под него, на български", text: "Имало едно време един човек, човекът бил добър, човекът се казвал Якоб." },
-      note: "Пример, написан за тази страница, а не запис от приложението.",
-    },
     pair: {
       title: "Същата страница, дума по дума, после в стих.",
       body: "Некрасов, от издание от 1899 г. в стария правопис. Вляво всяко изречение се чете на руски, после на английски, и всяка дума свети до своя превод. Вдясно същите редове се връщат като римуван английски стих, а страницата подчертава редовете, от които идва всеки куплет.",

@@ -1,12 +1,12 @@
-import { GERMAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "../components/clips.ts";
+import { RABBIT_GERMAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "../components/clips.ts";
 import type { Clip, ClipPairing } from "../components/Media.tsx";
 import type { Copy } from "../languages.ts";
 
-// The clips are in English, German and Russian; each says so in words beside it
+// Each clip says in words beside it which languages it is in
 const labelled = (clip: Clip | undefined, label: string) => (clip ? { ...clip, label } : undefined);
 
 const CAPITAL_CLIP = labelled(SIMPLE_CLIP, "Eine englische Seite aus Marx’ „Kapital“: Baumwolle, für 100 Pfund gekauft und für 110 verkauft, auf Englisch einem Fünfjährigen erklärt, im Bereich unter der Seite, die Schlüsselstellen unterstrichen, 30 Sekunden mit Ton");
-const JAKOB_CLIP = labelled(GERMAN_CLIP, "Ein deutsches Lesebuch für Anfänger von 1908, auf Deutsch und dann auf Englisch gelesen, jedes Wort mit seinem Gegenstück hervorgehoben, 21 Sekunden mit Ton");
+const RABBIT_CLIP = labelled(RABBIT_GERMAN_CLIP, "Eine Seite aus „Alice im Wunderland“ in einer englischen Ausgabe von 1872, auf Englisch und dann auf Deutsch gelesen, jedes Wort mit seinem Gegenstück hervorgehoben, 41 Sekunden mit Ton");
 const WORD_CLIP = labelled(LITERAL_CLIP, "Eine Seite Nekrassow, auf Russisch und dann Wort für Wort auf Englisch gelesen, jedes Wort mit seinem Gegenstück hervorgehoben, 34 Sekunden mit Ton");
 const VERSE = labelled(VERSE_CLIP, "Dieselbe Seite Nekrassow als englische Reimverse im Bereich unter der Seite, die Schlüsselzeilen auf der Seite unterstrichen, 35 Sekunden mit Ton");
 const PAIR: ClipPairing | undefined = VERSE_PAIR && WORD_CLIP && VERSE
@@ -14,7 +14,7 @@ const PAIR: ClipPairing | undefined = VERSE_PAIR && WORD_CLIP && VERSE
   : undefined;
 
 const CAPITAL_ALT = "Eine Seite aus Marx’ „Kapital“ in Libratory: „resold for £100+£10 or £110“ stark unterstrichen, die Zeilen darum leicht, darunter der Bereich „Erklär es einem Fünfjährigen“ mit „A man buys cotton for 100 pounds. Later he sells it for 110 pounds.“, „Later“ hervorgehoben.";
-const GERMAN_ALT = "Ein deutsches Lesebuch für Anfänger von 1908 in Fraktur, in Libratory geöffnet, „ein Mann“ im ersten Satz hervorgehoben, darunter das Englische, „Once upon a time there was a man“, mit „man“ hervorgehoben.";
+const RABBIT_ALT = "Eine Seite aus „Alice im Wunderland“ von 1872, in Libratory geöffnet: Der Satz über das weiße Kaninchen ist auf Englisch hervorgehoben, „her“ leuchtet, darunter steht die deutsche Übersetzung, in der „ihr“ unterstrichen ist.";
 
 export const de: Copy = {
   chrome: {
@@ -53,11 +53,11 @@ export const de: Copy = {
         title: "Die Seite und ihre Übersetzung, beide hervorgehoben.",
         body: "Der Satz, den Sie hören, leuchtet in beiden Sprachen auf, und das gesprochene Wort auch in der Übersetzung. Sie lernen das Wort dort, wo Sie ihm begegnet sind.",
         note: "Zweisprachige Bücher sind in der App enthalten. Eigene Texte zu übersetzen läuft online und verbraucht Guthaben.",
-        caption: "Im Video: ein deutscher Text, auf Deutsch gehört, mit der englischen Übersetzung darunter.",
-        src: "/demos/german-reader.webp",
-        alt: GERMAN_ALT,
-        plain: { width: 1170, height: 1620 },
-        clip: JAKOB_CLIP,
+        caption: "Im Video: ein englisches Buch, auf Englisch gehört, mit der deutschen Übersetzung darunter.",
+        src: "/clips/rabbit-german-poster.webp",
+        alt: RABBIT_ALT,
+        plain: { width: 1080, height: 1920 },
+        clip: RABBIT_CLIP,
         href: "/de/translations/",
         more: "Übersetzungen",
       },
@@ -117,21 +117,15 @@ export const de: Copy = {
     line: "Ein Satz in einer fremden Sprache und darunter seine deutsche Übersetzung, zusammen gehört und gelesen. Der Satz, den Sie hören, leuchtet in beiden Sprachen auf, ebenso das gesprochene Wort.",
     free: "Das Original anzuhören ist kostenlos. Ohne Konto.",
     hero: {
-      capture: { src: "/demos/german-reader.webp", alt: GERMAN_ALT, focus: "0%", plain: { width: 1170, height: 1620 } },
-      clip: JAKOB_CLIP,
-      caption: "Im Video: ein deutscher Text, auf Deutsch gehört, mit der englischen Übersetzung darunter. Ein Beispiel mit Deutsch als Übersetzung steht weiter unten.",
+      capture: { src: "/clips/rabbit-german-poster.webp", alt: RABBIT_ALT, focus: "0%", plain: { width: 1080, height: 1920 } },
+      clip: RABBIT_CLIP,
+      caption: "Im Video: ein englisches Buch, auf Englisch gehört, mit der deutschen Übersetzung darunter.",
     },
     columns: [
-      { title: "Beide hervorgehoben.", body: "Das Original oben, die Übersetzung darunter. Während die Stimme liest, leuchten Satz und Wort in beiden auf, so finden „man“ und „Mann“ zueinander." },
+      { title: "Beide hervorgehoben.", body: "Das Original oben, die Übersetzung darunter. Während die Stimme liest, leuchten Satz und Wort in beiden auf, so finden „Rabbit“ und „Kaninchen“ zueinander." },
       { title: "Ihre Reihenfolge.", body: "Erst das Original, dann die Übersetzung, umgekehrt oder nur eines von beiden. Tippen Sie auf ein Wort in der anderen Sprache, um den Satz in ihr zu hören." },
       { title: "Ihre eigenen Seiten.", body: "Ein PDF, ein EPUB oder ein Foto des Briefs, der mit der Post kam. Oder beginnen Sie mit einem zweisprachigen Buch, das in der App enthalten ist." },
     ],
-    example: {
-      title: "Ein Satz aus einem englischen Buch.",
-      printed: { label: "Auf der Seite, auf Englisch", text: "Most audiobooks ask you to close your eyes. This one asks you to keep them open." },
-      explained: { label: "Darunter, auf Deutsch", text: "Die meisten Hörbücher bitten Sie, die Augen zu schließen. Dieses bittet Sie, sie offen zu halten." },
-      note: "Ein Beispiel, für diese Seite geschrieben, keine Aufnahme aus der App.",
-    },
     pair: {
       title: "Dieselbe Seite, Wort für Wort, dann als Vers.",
       body: "Nekrassow, aus einem Druck von 1899 in alter Rechtschreibung. Links wird jeder Satz auf Russisch gelesen, dann auf Englisch, jedes Wort neben seinem Gegenstück hervorgehoben. Rechts kehren dieselben Zeilen als englische Reimverse zurück, und die Seite unterstreicht die Zeilen, aus denen jedes Verspaar stammt.",

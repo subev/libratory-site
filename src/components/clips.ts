@@ -6,6 +6,8 @@ const ON = {
   literal: true,
   capital: true,
   german: true,
+  rabbitBulgarian: true,
+  rabbitGerman: true,
 };
 
 /** An old Russian poem heard as rhymed English verse */
@@ -54,5 +56,27 @@ export const GERMAN_CLIP: Clip | undefined = ON.german
     label: "A German reader for beginners from 1908 read in German and then in English, each word lit with its partner, 21 seconds with sound",
     width: 1170,
     height: 2532,
+  }
+  : undefined;
+
+/** Translations, Bulgarian page: an English page heard in English, then in Bulgarian */
+export const RABBIT_BULGARIAN_CLIP: Clip | undefined = ON.rabbitBulgarian
+  ? {
+    src: "/clips/rabbit-bulgarian.mp4",
+    poster: "/clips/rabbit-bulgarian-poster.webp",
+    label: "A page of Alice's Adventures in Wonderland in an 1872 printing, read in English and then in Bulgarian, each word lit with its partner, 41 seconds with sound",
+    width: 1080,
+    height: 1920,
+  }
+  : undefined;
+
+/** Translations, German page: the same page heard in English, then in German */
+export const RABBIT_GERMAN_CLIP: Clip | undefined = ON.rabbitGerman
+  ? {
+    src: "/clips/rabbit-german.mp4",
+    poster: "/clips/rabbit-german-poster.webp",
+    label: "A page of Alice's Adventures in Wonderland in an 1872 printing, read in English and then in German, each word lit with its partner, 41 seconds with sound",
+    width: 1080,
+    height: 1920,
   }
   : undefined;
