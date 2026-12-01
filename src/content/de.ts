@@ -68,8 +68,8 @@ export const de: Copy = {
     footer: [
       { href: "/de/presets/", label: "Vorlagen" },
       { href: "/de/translations/", label: "Übersetzungen" },
-      { href: "/reader/privacy/", label: "Datenschutz" },
-      { href: "/reader/support/", label: "Support" },
+      { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
+      { href: "/reader/support/", label: "Support (auf Englisch)" },
     ],
   },
 
@@ -103,7 +103,7 @@ export const de: Copy = {
     footer: [
       { href: "/de/", label: "Start" },
       { href: "/de/translations/", label: "Übersetzungen" },
-      { href: "/reader/privacy/", label: "Datenschutz" },
+      { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
     ],
   },
 
@@ -141,7 +141,7 @@ export const de: Copy = {
     footer: [
       { href: "/de/", label: "Start" },
       { href: "/de/presets/", label: "Vorlagen" },
-      { href: "/reader/privacy/", label: "Datenschutz" },
+      { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
     ],
   },
 };

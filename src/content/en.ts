@@ -130,7 +130,7 @@ export const en: Copy = {
       pair: VERSE_PAIR,
       clip: LITERAL_CLIP ?? VERSE_CLIP,
     },
-    small: "Translating your own pages is online, needs an account and uses credit. The app's own menus are in English.",
+    small: "Translating your own pages is online, needs an account and uses credit. The app's own menus are in English, Bulgarian and German.",
     footer: [
       { href: "/", label: "Home" },
       { href: "/presets/", label: "Presets" },

@@ -68,8 +68,8 @@ export const bg: Copy = {
     footer: [
       { href: "/bg/presets/", label: "Шаблони" },
       { href: "/bg/translations/", label: "Преводи" },
-      { href: "/reader/privacy/", label: "Поверителност" },
-      { href: "/reader/support/", label: "Поддръжка" },
+      { href: "/reader/privacy/", label: "Поверителност (на английски)" },
+      { href: "/reader/support/", label: "Поддръжка (на английски)" },
     ],
   },
 
@@ -103,7 +103,7 @@ export const bg: Copy = {
     footer: [
       { href: "/bg/", label: "Начало" },
       { href: "/bg/translations/", label: "Преводи" },
-      { href: "/reader/privacy/", label: "Поверителност" },
+      { href: "/reader/privacy/", label: "Поверителност (на английски)" },
     ],
   },
 
@@ -141,7 +141,7 @@ export const bg: Copy = {
     footer: [
       { href: "/bg/", label: "Начало" },
       { href: "/bg/presets/", label: "Шаблони" },
-      { href: "/reader/privacy/", label: "Поверителност" },
+      { href: "/reader/privacy/", label: "Поверителност (на английски)" },
     ],
   },
 };
