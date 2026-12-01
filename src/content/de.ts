@@ -28,6 +28,7 @@ export const de: Copy = {
   home: {
     title: "PDF und Bücher vorlesen lassen auf dem iPhone | Libratory",
     description: "Lassen Sie sich ein PDF, EPUB oder eine fotografierte Seite auf dem iPhone vorlesen, jedes gesprochene Wort hervorgehoben. Mit Zusammenfassung oder Übersetzung. Zuhören ist kostenlos, ohne Konto.",
+    kicker: "PDF und Bücher vorlesen lassen auf dem iPhone",
     headline: "Legen Sie ein Buch so ungern aus der Hand wie Ihr Handy.",
     line: "Ihr iPhone liest ein PDF, EPUB oder das Foto einer Seite vor, und jedes gesprochene Wort leuchtet auf. Stimme und Licht, mit denen Sie das Handy festhält, arbeiten jetzt für das, was Sie selbst lesen wollen.",
     free: "Zuhören ist kostenlos.",
@@ -76,6 +77,7 @@ export const de: Copy = {
   presets: {
     title: "Text und PDF zusammenfassen und vorlesen lassen | Libratory",
     description: "Hören Sie eine Zusammenfassung jeder Seite, während die Zeilen, aus denen sie stammt, unterstrichen sind, damit Sie jeden Punkt prüfen können. Oder schreiben Sie selbst, wie die nächste Seite erzählt werden soll.",
+    kicker: "PDF zusammenfassen und vorlesen lassen",
     headline: "Trauen Sie keiner Zusammenfassung. Sehen Sie nach, woher sie kommt.",
     line: "Hören Sie die Seite anders erzählt, in einem Bereich darunter. Während die Stimme liest, unterstreicht die Seite die Zeilen, aus denen jeder Teil stammt, und hebt die Schlüsselwörter hervor.",
     free: "Die Seite wie gedruckt anzuhören ist kostenlos. Ohne Konto.",
@@ -110,6 +112,7 @@ export const de: Copy = {
   translations: {
     title: "Buch übersetzen und in zwei Sprachen hören | Libratory",
     description: "Hören Sie ein Buch Satz für Satz im Original und in der deutschen Übersetzung. Die hervorgehobenen Wörter folgen der Stimme in beiden Fassungen derselben Seite.",
+    kicker: "Bücher und PDF übersetzen, Satz für Satz auf Deutsch",
     headline: "Eine Übersetzung, die Sie nicht prüfen können, ist Hörensagen.",
     line: "Ein Satz in einer fremden Sprache und darunter seine deutsche Übersetzung, zusammen gehört und gelesen. Der Satz, den Sie hören, leuchtet in beiden Sprachen auf, ebenso das gesprochene Wort.",
     free: "Das Original anzuhören ist kostenlos. Ohne Konto.",

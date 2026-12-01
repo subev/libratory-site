@@ -6,6 +6,7 @@ export function Home({ language = "en" }: { language?: Language }) {
   const copy = copyFor(language).home;
   return (
     <Landing
+      kicker={copy.kicker}
       headline={copy.headline}
       line={copy.line}
       free={copy.free}

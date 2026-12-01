@@ -18,8 +18,9 @@ export type PageChrome = {
 const TEXT_ONLY = "[grid-template-areas:'h'_'s'_'b'_'f'_'n'] max-w-3xl lg:text-center";
 const AREAS = "[grid-template-areas:'h'_'s'_'f'_'d'_'b'_'n'] lg:[grid-template-areas:'._d'_'h_d'_'s_d'_'b_d'_'f_d'_'n_d'_'._d'] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_auto_auto_auto_1fr]";
 
-function Hero({ headline, line, free, note, demo, capture, clip, pair, caption, store, long }: {
+function Hero({ kicker, headline, line, free, note, demo, capture, clip, pair, caption, store, long }: {
   long?: boolean;
+  kicker?: string;
   caption?: string;
   store: PageChrome["store"];
   clip?: Clip;
@@ -32,10 +33,18 @@ function Hero({ headline, line, free, note, demo, capture, clip, pair, caption, 
   capture?: Capture;
 }) {
   const media = Boolean(capture || clip || pair);
+  const display = long ? "text-[clamp(1.7rem,3.5vw,2.5rem)]" : "text-[clamp(2rem,4.6vw,3.25rem)]";
   return (
     <section className="lamplight-hero border-b border-edge">
       <div className={`mx-auto grid gap-x-14 px-6 pt-6 pb-14 text-center sm:pt-14 sm:pb-20 ${media ? `max-w-5xl lg:text-left ${AREAS}` : TEXT_ONLY}`}>
-        <h1 className={`${long ? "text-[clamp(1.7rem,3.5vw,2.5rem)]" : "text-[clamp(2rem,4.6vw,3.25rem)]"} font-semibold tracking-tight text-balance [grid-area:h]`}>{headline}</h1>
+        {kicker ? (
+          <div className="[grid-area:h]">
+            <h1 className="mb-3 text-sm font-medium tracking-wide text-ink-muted">{kicker}</h1>
+            <p className={`${display} [font-family:var(--font-display)] leading-[1.12] font-semibold tracking-tight text-balance`}>{headline}</p>
+          </div>
+        ) : (
+          <h1 className={`${display} font-semibold tracking-tight text-balance [grid-area:h]`}>{headline}</h1>
+        )}
         <p className="mt-3 text-lg text-balance text-ink-secondary [grid-area:s] sm:mt-5">{line}</p>
         {media ? (
           <div className={`mt-5 flex justify-center [grid-area:d] sm:mt-8 lg:mt-0${caption ? " flex-col items-center gap-3" : ""}`}>
@@ -87,10 +96,12 @@ const ENGLISH = (demo: string): PageChrome => ({
   twins: [],
 });
 
-export function Landing({ headline, line, free, note, demo, capture, clip, pair, caption, proofs, footer, chrome = ENGLISH(demo), long, children }: {
+export function Landing({ kicker, headline, line, free, note, demo, capture, clip, pair, caption, proofs, footer, chrome = ENGLISH(demo), long, children }: {
   /** A headline of several sentences is set smaller */
   long?: boolean;
   children?: ReactNode;
+  /** The words people search for, as the page's heading above the headline */
+  kicker?: string;
   headline: string;
   line: string;
   free: string;
@@ -109,7 +120,7 @@ export function Landing({ headline, line, free, note, demo, capture, clip, pair,
     <>
       <Nav links={chrome.pitch} home={chrome.home} />
       <main>
-        <Hero headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
+        <Hero kicker={kicker} headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
         {proofs ? <Proofs proofs={proofs} /> : null}
         {children}
       </main>

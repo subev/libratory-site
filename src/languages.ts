@@ -9,6 +9,9 @@ import { en } from "./content/en.ts";
 export type Language = "en" | "bg" | "de";
 export type Topic = "home" | "presets" | "translations";
 
+// A campaign link: App Store Connect counts views and installs per `ct` only when the provider token is present
+const CAMPAIGN_STORE = "https://apps.apple.com/app/apple-store/id6806798591?pt=129374200";
+
 const TOPICS: Topic[] = ["home", "presets", "translations"];
 const LANGUAGES: Language[] = ["en", "bg", "de"];
 
@@ -33,6 +36,8 @@ export type Hero = { capture?: Capture; clip?: Clip; pair?: ClipPairing; /** Nam
 type PageCopy = {
   title: string;
   description: string;
+  /** The words people search for; when present it is the page's h1 and the headline is display text */
+  kicker?: string;
   headline: string;
   line: string;
   free: string;
@@ -84,7 +89,7 @@ export function chromeFor(topic: Topic, language: Language): PageChrome {
     home: path("home", language),
     pitch: (["presets", "translations"] as const).map((pitch) => ({ href: path(pitch, language), label: chrome[pitch], current: pitch === topic })),
     // Storefront-neutral; English keeps its plain link
-    store: { href: language === "en" ? APP_STORE : `${APP_STORE}?ct=site-${language}-${topic}`, label: chrome.store, note: chrome.storeNote },
+    store: { href: language === "en" ? APP_STORE : `${CAMPAIGN_STORE}&ct=site-${language}-${topic}&mt=8`, label: chrome.store, note: chrome.storeNote },
     disclaimer: chrome.disclaimer,
     twins: built(topic).filter((twin) => twin !== language).map((twin): Twin => ({ href: path(topic, twin), label: NAMES[twin].name, lang: twin })),
   };

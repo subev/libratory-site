@@ -7,6 +7,7 @@ export function Presets({ language = "en" }: { language?: Language }) {
   return (
     <Landing
       long
+      kicker={copy.kicker}
       headline={copy.headline}
       line={copy.line}
       free={copy.free}
