@@ -19,11 +19,8 @@ const LANGUAGES: Language[] = ["en", "bg", "de"];
 const LIVE: Record<Language, Topic[]> = {
   en: TOPICS,
   bg: TOPICS,
-  de: [],
+  de: TOPICS,
 };
-
-// `DRAFT_DE=1 pnpm build` adds every German page so it can be read locally; the published build has none
-const DRAFTS: Language[] = __DRAFT_DE__ ? ["de"] : [];
 
 export const NAMES: Record<Language, { name: string; locale: string }> = {
   en: { name: "English", locale: "en_US" },
@@ -57,12 +54,11 @@ export type Copy = {
   };
 };
 
-// A German draft is dropped from the client bundle unless the switch is on
-const COPY: Partial<Record<Language, Copy>> = { en, bg, de: __DRAFT_DE__ ? de : undefined };
+const COPY: Record<Language, Copy> = { en, bg, de };
 
 /** The languages a topic is built in, English first */
 export function built(topic: Topic): Language[] {
-  return LANGUAGES.filter((language) => LIVE[language].includes(topic) || DRAFTS.includes(language));
+  return LANGUAGES.filter((language) => LIVE[language].includes(topic));
 }
 
 export function path(topic: Topic, language: Language) {
@@ -71,15 +67,13 @@ export function path(topic: Topic, language: Language) {
 }
 
 export function copyFor(language: Language): Copy {
-  const copy = COPY[language];
-  if (!copy) throw new Error(`No copy for ${language}`);
-  return copy;
+  return COPY[language];
 }
 
 /** The language a prerendered page was built in, read back from its <html lang> */
 export function pageLanguage(): Language {
   const lang = document.documentElement.lang;
-  return LANGUAGES.find((language) => language === lang && COPY[language]) ?? "en";
+  return LANGUAGES.find((language) => language === lang) ?? "en";
 }
 
 /** The nav, store link, footer note and language link of one twinned page */

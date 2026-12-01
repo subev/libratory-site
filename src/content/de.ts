@@ -99,7 +99,7 @@ export const de: Copy = {
     columns: [
       { title: "Kernpunkte.", body: "Die Seite auf das gebracht, was sie sagt, vorgelesen im Bereich darunter. Als Abschnitt, Absatz oder ganze Seite, und umstellbar, während sie läuft." },
       { title: "Oder Ihre eigene Anweisung.", body: "Schreiben Sie, wie es gelesen werden soll, etwa „erklär es einem Fünfjährigen“ oder „in englischen Reimversen“, und behalten Sie es als Vorlage. Jede weitere Seite wird so gelesen." },
-      { title: "Die Seite zeigt die Quelle.", body: "Eine leichte Unterstreichung auf den nacherzählten Zeilen, eine stärkere und das leuchtende Wort auf den Schlüsselwörtern. Tippen Sie auf ein Wort im Bereich, um von dort weiterzuhören." },
+      { title: "Die Seite zeigt die Quelle.", body: "Eine leichte Unterstreichung auf den nacherzählten Zeilen, eine kräftigere und das leuchtende Wort an den Schlüsselstellen. Tippen Sie auf ein Wort im Bereich, um von dort weiterzuhören." },
     ],
     small: "Kernpunkte und Vorlagen laufen online, brauchen ein Konto und Guthaben sowie iOS 26.2 oder neuer. Ihr Buch bleibt auf dem Telefon; gesendet wird nur die Passage, die nacherzählt wird.",
     footer: [
