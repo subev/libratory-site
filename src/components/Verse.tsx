@@ -23,6 +23,8 @@ export type Scene = {
   /** A cut-out of a screen, shown larger and without the phone */
   plain?: { width: number; height: number };
   clip?: Clip;
+  /** Names what the picture shows, and in which languages */
+  caption?: string;
   href?: string;
   more?: string;
 };
@@ -46,7 +48,7 @@ function ScenePicture({ scene }: { scene: Scene }) {
 }
 
 /** Two takes of the same page under one heading; with one pulled, the other shows alone, and with both pulled nothing does */
-export function PairScene({ title, body, note, pair, clip }: { title: string; body: string; note?: string; pair?: ClipPairing; clip?: Clip }) {
+export function PairScene({ title, body, note, caption, pair, clip }: { title: string; body: string; note?: string; caption?: string; pair?: ClipPairing; clip?: Clip }) {
   if (!pair && !clip) return null;
   return (
     <section className={`${WRAP} py-14 sm:py-20`}>
@@ -57,6 +59,7 @@ export function PairScene({ title, body, note, pair, clip }: { title: string; bo
           {note ? <p className="mt-3 text-[0.95rem] text-ink-faint">{note}</p> : null}
         </div>
         {pair ? <ClipPair pair={pair} /> : clip ? <div className="w-full max-w-[260px]"><ClipPlayer clip={clip} /></div> : null}
+        {caption ? <p className="-mt-4 text-sm text-ink-faint">{caption}</p> : null}
       </div>
     </section>
   );
@@ -74,6 +77,7 @@ export function Scenes({ scenes }: { scenes: Scene[] }) {
               <h2 className="text-[clamp(1.6rem,3.2vw,2.2rem)] text-balance">{scene.title}</h2>
               <p className="mt-3 text-lg text-ink-secondary">{scene.body}</p>
               {scene.note ? <p className="mt-3 text-[0.95rem] text-ink-faint">{scene.note}</p> : null}
+              {scene.caption ? <p className="mt-3 text-sm text-ink-faint">{scene.caption}</p> : null}
               {scene.href ? <a href={scene.href} className="mt-4 inline-block text-brass hover:text-ember-bright">{scene.more ?? "More"} →</a> : null}
             </div>
           </div>
@@ -152,6 +156,7 @@ export type Door = { verse: string; label: string; href: string };
 
 /** One line per use, each leading to its page */
 export function Doors({ doors, title }: { doors: Door[]; title?: string }) {
+  if (!doors.length) return null;
   return (
     <section className="border-t border-edge">
       <div className={`${WRAP} py-14 sm:py-20`}>

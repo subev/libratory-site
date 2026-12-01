@@ -1,10 +1,13 @@
-import { readFile, rm, writeFile } from "node:fs/promises";
+import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { Articles, Books, Documents, Home, Languages, Learn, Mac, Presets, Reader, Study, Translations } from "../dist-ssr/entry-server.js";
+import { Articles, Books, Documents, Home, Languages, Learn, Mac, Presets, Reader, Study, Translations, blanks, built, copyFor, NAMES, path } from "../dist-ssr/entry-server.js";
 
+const SITE = "https://libratory.dev";
+
+// A page with a topic is also built in every other language src/languages.ts lists for it, from the English shell
 const PAGES = [
-  { route: "/", page: Home },
+  { route: "/", page: Home, topic: "home" },
   { route: "/mac/", page: Mac },
   { route: "/reader/", page: Reader },
   { route: "/learn/", page: Learn },
@@ -13,27 +16,77 @@ const PAGES = [
   { route: "/languages/", page: Languages },
   { route: "/study/", page: Study },
   { route: "/books/", page: Books },
-  { route: "/presets/", page: Presets },
-  { route: "/translations/", page: Translations },
+  { route: "/presets/", page: Presets, topic: "presets" },
+  { route: "/translations/", page: Translations, topic: "translations" },
 ];
 
+const url = (route) => new URL(route, SITE).href;
+const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+
+/** The same page in each language it is built in, and x-default at the English one */
+function alternates(topic) {
+  const languages = built(topic);
+  if (languages.length < 2) return [];
+  return [
+    ...languages.map((language) => ({ hreflang: language, href: url(path(topic, language)) })),
+    { hreflang: "x-default", href: url(path(topic, "en")) },
+  ];
+}
+
+/** Replaces the one tag the pattern matches; a shell whose head changed shape fails the build rather than ship English tags on another language */
+function swap(html, pattern, replacement, file) {
+  const found = html.match(new RegExp(pattern.source, "g"))?.length ?? 0;
+  if (found !== 1) throw new Error(`${file}: expected one ${pattern}, found ${found}`);
+  return html.replace(pattern, () => replacement);
+}
+
+function localize(shell, topic, language, file) {
+  const copy = copyFor(language)[topic];
+  const href = url(path(topic, language));
+  let html = shell;
+  html = swap(html, /<html lang="[^"]*">/, `<html lang="${language}">`, file);
+  html = swap(html, /<title>[^<]*<\/title>/, `<title>${escape(copy.title)}</title>`, file);
+  html = swap(html, /<meta name="description" content="[^"]*" \/>/, `<meta name="description" content="${escape(copy.description)}" />`, file);
+  for (const [key, value] of [["og:title", copy.title], ["og:description", copy.description], ["og:url", href], ["og:locale", NAMES[language].locale]]) {
+    html = swap(html, new RegExp(`<meta property="${key}" content="[^"]*" />`), `<meta property="${key}" content="${escape(value)}" />`, file);
+  }
+  for (const [key, value] of [["twitter:title", copy.title], ["twitter:description", copy.description]]) {
+    html = swap(html, new RegExp(`<meta name="${key}" content="[^"]*" />`), `<meta name="${key}" content="${escape(value)}" />`, file);
+  }
+  const links = [`<link rel="canonical" href="${href}" />`, ...alternates(topic).map((link) => `<link rel="alternate" hreflang="${link.hreflang}" href="${link.href}" />`)];
+  return swap(html, /<link rel="canonical" href="[^"]*" \/>/, links.join("\n    "), file);
+}
+
 const sitemapEntries = [];
-for (const { route, page } of PAGES) {
-  const file = `dist${route}index.html`;
-  const html = await readFile(file, "utf8");
-  // renderToString, not renderToStaticMarkup: hydration needs the text-node markers
-  const markup = renderToString(createElement(page));
-  // The bundle stays: the live demos hydrate over this markup
-  const prerendered = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
-  // A shell whose root div moved would otherwise ship un-prerendered on a green build
-  if (prerendered === html) throw new Error(`${file}: no <div id="root"></div> to prerender into`);
-  await writeFile(file, prerendered);
-  const url = new URL(route, "https://libratory.dev").href;
-  sitemapEntries.push(`  <url><loc>${url.replaceAll("&", "&amp;")}</loc></url>`);
+for (const { route, page, topic } of PAGES) {
+  const shell = await readFile(`dist${route}index.html`, "utf8");
+  if (topic && path(topic, "en") !== route) throw new Error(`${route}: src/languages.ts puts ${topic} at ${path(topic, "en")}`);
+
+  for (const language of topic ? built(topic) : ["en"]) {
+    const target = topic ? path(topic, language) : route;
+    const file = `dist${target}index.html`;
+    if (topic) {
+      const missing = blanks(topic, language);
+      if (missing.length) throw new Error(`${target}: empty ${missing.join(", ")}`);
+    }
+    const html = topic ? localize(shell, topic, language, file) : shell;
+    // renderToString, not renderToStaticMarkup: hydration needs the text-node markers
+    const markup = renderToString(createElement(page, topic ? { language } : null));
+    // The bundle stays: the live demos hydrate over this markup
+    const prerendered = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
+    // A shell whose root div moved would otherwise ship un-prerendered on a green build
+    if (prerendered === html) throw new Error(`${file}: no <div id="root"></div> to prerender into`);
+    await mkdir(`dist${target}`, { recursive: true });
+    await writeFile(file, prerendered);
+
+    const loc = `<loc>${escape(url(target))}</loc>`;
+    const links = topic ? alternates(topic).map((link) => `\n    <xhtml:link rel="alternate" hreflang="${link.hreflang}" href="${escape(link.href)}" />`).join("") : "";
+    sitemapEntries.push(links ? `  <url>${loc}${links}\n  </url>` : `  <url>${loc}</url>`);
+  }
 }
 
 await writeFile("dist/sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
 ${sitemapEntries.join("\n")}
 </urlset>
 `);

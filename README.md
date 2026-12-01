@@ -19,6 +19,19 @@ pnpm dev      # localhost:3040
 pnpm build
 ```
 
+## Other languages
+
+The home, presets and translations pages also exist in Bulgarian at `/bg/`, `/bg/presets/` and
+`/bg/translations/`. Their words live in one file per language, `src/content/en.ts`, `bg.ts` and
+`de.ts`, all of one type, and `src/languages.ts` lists which pages are live in which language. The
+prerender builds each twin from the English shell and writes its `lang`, canonical, `og:locale`,
+`hreflang` alternates, sitemap alternates and footer language link from that list. A built page
+with an empty title, heading or button fails the build.
+
+German is written but not live. `DRAFT_DE=1 pnpm build && pnpm preview` builds it under `/de/` for
+reading; the plain build leaves it out of the pages and the bundle. `pnpm dev` serves only the
+English pages, since the twins have no shell of their own.
+
 ## The social card
 
 `public/og.png` is the 1200×630 image every link unfurl shows — iMessage, Slack, Twitter,

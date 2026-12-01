@@ -9,3 +9,4 @@ export { Study } from "./pages/Study.tsx";
 export { Books } from "./pages/Books.tsx";
 export { Presets } from "./pages/Presets.tsx";
 export { Translations } from "./pages/Translations.tsx";
+export { blanks, built, copyFor, NAMES, path } from "./languages.ts";

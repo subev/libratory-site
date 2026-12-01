@@ -25,6 +25,8 @@ export default defineConfig({
     },
   ],
   server: { port: 3040 },
+  // DRAFT_DE=1 builds the German pages too, for reading them before they go live
+  define: { __DRAFT_DE__: JSON.stringify(process.env.DRAFT_DE === "1") },
   // No router: a second page is a second entry, and Pages serves /reader/ from its own index.html
   build: {
     rollupOptions: {

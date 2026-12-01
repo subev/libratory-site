@@ -25,13 +25,18 @@ export function Wordmark({ className = "" }: { className?: string }) {
 
 export type Link = { href: string; label: string; current?: boolean; wide?: boolean; id?: string };
 
-export function Nav({ links, source }: { links: Link[]; source?: boolean }) {
+/** The same page in another language */
+export type Twin = { href: string; label: string; lang: string };
+
+export const DISCLAIMER = "Retellings and translations are written by language models and can be wrong. For anything that matters, check the original.";
+
+export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boolean; home?: string }) {
   const style = "text-sm whitespace-nowrap transition-colors sm:text-[0.95rem]";
 
   return (
     <header className="sticky top-0 z-20 border-b border-edge bg-page">
       <nav className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
-        <a href="/" className="flex items-center gap-2.5 sm:gap-3">
+        <a href={home} className="flex items-center gap-2.5 sm:gap-3">
           <Mark className="size-8 sm:size-9" />
           <Wordmark className="text-sm sm:text-lg" />
         </a>
@@ -58,7 +63,7 @@ export function Nav({ links, source }: { links: Link[]; source?: boolean }) {
   );
 }
 
-export function Footer({ links }: { links: Link[] }) {
+export function Footer({ links, twins = [], note = DISCLAIMER }: { links: Link[]; twins?: Twin[]; note?: string }) {
   return (
     <footer className="border-t border-edge">
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-6 pt-12 pb-6 text-[0.95rem] text-ink-faint sm:flex-row sm:items-center">
@@ -73,10 +78,15 @@ export function Footer({ links }: { links: Link[] }) {
               {link.label}
             </a>
           ))}
+          {twins.map((twin) => (
+            <a key={twin.lang} href={twin.href} lang={twin.lang} hrefLang={twin.lang} className="text-ink-muted transition-colors hover:text-brass">
+              {twin.label}
+            </a>
+          ))}
         </div>
       </div>
       <p className="mx-auto max-w-5xl px-6 pb-10 text-sm text-ink-faint">
-        Retellings and translations are written by language models and can be wrong. For anything that matters, check the original.
+        {note}
       </p>
     </footer>
   );

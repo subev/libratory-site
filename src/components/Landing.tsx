@@ -1,16 +1,27 @@
-import { APP_STORE, Button, Footer, Nav, type Link } from "./Chrome.tsx";
+import { APP_STORE, Button, Footer, Nav, type Link, type Twin } from "./Chrome.tsx";
 import type { ReactNode } from "react";
 import { HeroMedia, type Capture, type Clip, type ClipPairing } from "./Media.tsx";
 
 export type Proof = { title: string; body: string };
+
+/** What changes with the page's language around its own words */
+export type PageChrome = {
+  home: string;
+  pitch: Link[];
+  store: { href: string; label: string; note?: string };
+  disclaimer?: string;
+  twins: Twin[];
+};
 
 // Phone: the free line sits above the demo so it is on the first screen. Desktop: the text beside the demo.
 // With no picture yet the text stands alone, centred
 const TEXT_ONLY = "[grid-template-areas:'h'_'s'_'b'_'f'_'n'] max-w-3xl lg:text-center";
 const AREAS = "[grid-template-areas:'h'_'s'_'f'_'d'_'b'_'n'] lg:[grid-template-areas:'._d'_'h_d'_'s_d'_'b_d'_'f_d'_'n_d'_'._d'] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_auto_auto_auto_1fr]";
 
-function Hero({ headline, line, free, note, demo, capture, clip, pair, long }: {
+function Hero({ headline, line, free, note, demo, capture, clip, pair, caption, store, long }: {
   long?: boolean;
+  caption?: string;
+  store: PageChrome["store"];
   clip?: Clip;
   pair?: ClipPairing;
   headline: string;
@@ -26,8 +37,16 @@ function Hero({ headline, line, free, note, demo, capture, clip, pair, long }: {
       <div className={`mx-auto grid gap-x-14 px-6 pt-6 pb-14 text-center sm:pt-14 sm:pb-20 ${media ? `max-w-5xl lg:text-left ${AREAS}` : TEXT_ONLY}`}>
         <h1 className={`${long ? "text-[clamp(1.7rem,3.5vw,2.5rem)]" : "text-[clamp(2rem,4.6vw,3.25rem)]"} font-semibold tracking-tight text-balance [grid-area:h]`}>{headline}</h1>
         <p className="mt-3 text-lg text-balance text-ink-secondary [grid-area:s] sm:mt-5">{line}</p>
-        {media ? <div className="mt-5 flex justify-center [grid-area:d] sm:mt-8 lg:mt-0"><HeroMedia name={demo} capture={capture} clip={clip} pair={pair} /></div> : null}
-        <div className="mt-5 [grid-area:b] sm:mt-8"><Button href={APP_STORE}>Download on the App Store</Button></div>
+        {media ? (
+          <div className={`mt-5 flex justify-center [grid-area:d] sm:mt-8 lg:mt-0${caption ? " flex-col items-center gap-3" : ""}`}>
+            <HeroMedia name={demo} capture={capture} clip={clip} pair={pair} />
+            {caption ? <p className="max-w-md text-sm text-balance text-ink-faint">{caption}</p> : null}
+          </div>
+        ) : null}
+        <div className="mt-5 [grid-area:b] sm:mt-8">
+          <Button href={store.href}>{store.label}</Button>
+          {store.note ? <p className="mt-3 text-sm text-balance text-ink-faint">{store.note}</p> : null}
+        </div>
         <p className="mt-3 text-balance text-ink-muted [grid-area:f] lg:mt-4">{free}</p>
         {note ? (
           <p className="mt-6 text-[0.95rem] text-ink-faint [grid-area:n] lg:mt-3">
@@ -61,7 +80,14 @@ const PITCH = [
   { href: "/translations/", label: "Translations" },
 ];
 
-export function Landing({ headline, line, free, note, demo, capture, clip, pair, proofs, footer, long, children }: {
+const ENGLISH = (demo: string): PageChrome => ({
+  home: "/",
+  pitch: PITCH.map((link) => ({ ...link, current: link.href === `/${demo}/` })),
+  store: { href: APP_STORE, label: "Download on the App Store" },
+  twins: [],
+});
+
+export function Landing({ headline, line, free, note, demo, capture, clip, pair, caption, proofs, footer, chrome = ENGLISH(demo), long, children }: {
   /** A headline of several sentences is set smaller */
   long?: boolean;
   children?: ReactNode;
@@ -74,18 +100,20 @@ export function Landing({ headline, line, free, note, demo, capture, clip, pair,
   clip?: Clip;
   /** Two clips side by side, shown in place of `clip` */
   pair?: ClipPairing;
+  caption?: string;
   proofs?: Proof[];
   footer: Link[];
+  chrome?: PageChrome;
 }) {
   return (
     <>
-      <Nav links={PITCH.map((link) => ({ ...link, current: link.href === `/${demo}/` }))} />
+      <Nav links={chrome.pitch} home={chrome.home} />
       <main>
-        <Hero headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} long={long} />
+        <Hero headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
         {proofs ? <Proofs proofs={proofs} /> : null}
         {children}
       </main>
-      <Footer links={footer} />
+      <Footer links={footer} twins={chrome.twins} note={chrome.disclaimer} />
     </>
   );
 }
