@@ -18,9 +18,10 @@ export type PageChrome = {
 const TEXT_ONLY = "[grid-template-areas:'h'_'s'_'b'_'f'_'n'] max-w-3xl lg:text-center";
 const AREAS = "[grid-template-areas:'h'_'s'_'f'_'d'_'b'_'n'] lg:[grid-template-areas:'._d'_'h_d'_'s_d'_'b_d'_'f_d'_'n_d'_'._d'] lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] lg:grid-rows-[1fr_auto_auto_auto_auto_auto_1fr]";
 
-function Hero({ kicker, headline, line, free, note, demo, capture, clip, pair, caption, store, long }: {
+function Hero({ kicker, tagline, headline, line, free, note, demo, capture, clip, pair, caption, store, long }: {
   long?: boolean;
   kicker?: string;
+  tagline?: string;
   caption?: string;
   store: PageChrome["store"];
   clip?: Clip;
@@ -37,14 +38,23 @@ function Hero({ kicker, headline, line, free, note, demo, capture, clip, pair, c
   return (
     <section className="lamplight-hero border-b border-edge">
       <div className={`mx-auto grid gap-x-14 px-6 pt-6 pb-14 text-center sm:pt-14 sm:pb-20 ${media ? `max-w-5xl lg:text-left ${AREAS}` : TEXT_ONLY}`}>
-        {kicker ? (
-          <div className="[grid-area:h]">
-            <h1 className="mb-3 text-sm font-medium tracking-wide text-ink-muted">{kicker}</h1>
-            <p className={`${display} [font-family:var(--font-display)] leading-[1.12] font-semibold tracking-tight text-balance`}>{headline}</p>
-          </div>
-        ) : (
-          <h1 className={`${display} font-semibold tracking-tight text-balance [grid-area:h]`}>{headline}</h1>
-        )}
+        <div className="[grid-area:h]">
+          {tagline ? (
+            <p className="mb-3 text-sm font-medium tracking-wide text-balance text-brass">
+              {tagline.split(" · ").map((part, index) => (
+                <span key={part}>{index ? " · " : null}<span className="whitespace-nowrap">{part}</span></span>
+              ))}
+            </p>
+          ) : null}
+          {kicker ? (
+            <>
+              <h1 className="mb-3 text-sm font-medium tracking-wide text-ink-muted">{kicker}</h1>
+              <p className={`${display} [font-family:var(--font-display)] leading-[1.12] font-semibold tracking-tight text-balance`}>{headline}</p>
+            </>
+          ) : (
+            <h1 className={`${display} font-semibold tracking-tight text-balance`}>{headline}</h1>
+          )}
+        </div>
         <p className="mt-3 text-lg text-balance text-ink-secondary [grid-area:s] sm:mt-5">{line}</p>
         {media ? (
           <div className={`mt-5 flex justify-center [grid-area:d] sm:mt-8 lg:mt-0${caption ? " flex-col items-center gap-3" : ""}`}>
@@ -85,8 +95,8 @@ function Proofs({ proofs }: { proofs: Proof[] }) {
 /** The home page and the use-case pages: one line that starts an argument, one picture, one button, then each page's own sections */
 // The two things the product is pitched on, on every landing page
 const PITCH = [
-  { href: "/presets/", label: "Presets" },
-  { href: "/translations/", label: "Translations" },
+  { href: "/presets/", label: "Retell" },
+  { href: "/translations/", label: "Translate" },
 ];
 
 const ENGLISH = (demo: string): PageChrome => ({
@@ -96,12 +106,13 @@ const ENGLISH = (demo: string): PageChrome => ({
   twins: [],
 });
 
-export function Landing({ kicker, headline, line, free, note, demo, capture, clip, pair, caption, proofs, footer, chrome = ENGLISH(demo), long, children }: {
+export function Landing({ kicker, tagline, headline, line, free, note, demo, capture, clip, pair, caption, proofs, footer, chrome = ENGLISH(demo), long, children }: {
   /** A headline of several sentences is set smaller */
   long?: boolean;
   children?: ReactNode;
   /** The words people search for, as the page's heading above the headline */
   kicker?: string;
+  tagline?: string;
   headline: string;
   line: string;
   free: string;
@@ -120,7 +131,7 @@ export function Landing({ kicker, headline, line, free, note, demo, capture, cli
     <>
       <Nav links={chrome.pitch} home={chrome.home} />
       <main>
-        <Hero kicker={kicker} headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
+        <Hero kicker={kicker} tagline={tagline} headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
         {proofs ? <Proofs proofs={proofs} /> : null}
         {children}
       </main>

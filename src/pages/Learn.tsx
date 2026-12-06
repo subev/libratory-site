@@ -37,7 +37,7 @@ const OWN = [
 const QUESTIONS = [
   {
     q: "Is it free?",
-    a: "Yes. Reader is free on the App Store, and the desktop app is free for personal use. Online models and voices are optional, and their providers charge for them.",
+    a: "Yes. The iPhone app is free on the App Store, and the desktop app is free for personal use. Online models and voices are optional, and their providers charge for them.",
   },
   {
     q: "Which languages can I learn?",
@@ -53,7 +53,7 @@ const QUESTIONS = [
   },
   {
     q: "Is there an Android app?",
-    a: "Not yet. Reader is for iPhone and iPad. The desktop app runs on Mac, Linux and Windows.",
+    a: "Not yet. Libratory is on iPhone and iPad. The desktop app runs on Mac, Linux and Windows.",
   },
 ];
 
@@ -108,7 +108,7 @@ export function Learn() {
           <div className="grid gap-8 [grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr))]">
             <div className="rounded-lg border border-edge bg-raised p-6 sm:p-8">
               <h3 className="text-2xl">A free classic, nothing to set up</h3>
-              <p className="mt-3 text-ink-muted">Reader has a public shelf of narrated classics. These come in two languages, read aloud in both:</p>
+              <p className="mt-3 text-ink-muted">The iPhone app has a public shelf of narrated classics. These come in two languages, read aloud in both:</p>
               <ul className="mt-5 grid gap-3">
                 {SHELF.map((item) => (
                   <li key={item.book} className="flex flex-wrap items-baseline justify-between gap-x-4 border-t border-edge pt-3">
@@ -117,7 +117,7 @@ export function Learn() {
                   </li>
                 ))}
               </ul>
-              <div className="mt-7"><Button href={APP_STORE}>Get Reader free</Button></div>
+              <div className="mt-7"><Button href={APP_STORE}>Get the iPhone app</Button></div>
             </div>
             <div className="rounded-lg border border-edge p-6 sm:p-8">
               <h3 className="text-2xl">Or any book you own</h3>
@@ -157,7 +157,7 @@ export function Learn() {
             <Eyebrow>Free on iPhone and iPad</Eyebrow>
             <h2 className="mt-5 text-3xl tracking-tight sm:text-4xl">Your next book, in two languages.</h2>
             <p className="mt-5 max-w-2xl text-lg text-ink-secondary">
-              Get Reader, open the public shelf, and start with a classic. Make your own with the desktop app.
+              Get the iPhone app, open the public shelf, and start with a classic. Make your own with the desktop app.
             </p>
             <StoreCta href="/mac/#download" label="Get the desktop app" />
           </div>

@@ -14,20 +14,22 @@ const PAIR: ClipPairing | undefined = VERSE_PAIR && WORD_CLIP && VERSE
   : undefined;
 
 const CAPITAL_ALT = "Eine Seite aus Marx’ „Kapital“ in Libratory: „resold for £100+£10 or £110“ stark unterstrichen, die Zeilen darum leicht, darunter der Bereich „Erklär es einem Fünfjährigen“ mit „A man buys cotton for 100 pounds. Later he sells it for 110 pounds.“, „Later“ hervorgehoben.";
+const ASK_ALT = "Eine Seite aus Marx’ „Kapital“ in Libratory: vier Zeilen über Geld in der Krise auf der Seite umrahmt, darunter die Antwort auf eine Frage dazu, „The text describes how, in a monetary crisis, money suddenly stops being a merely ideal measure and turns into hard cash“, mit einer Wiedergabetaste und einem Feld für eine Folgefrage, getippt oder gesprochen.";
 const RABBIT_ALT = "Eine Seite aus „Alice im Wunderland“ von 1872, in Libratory geöffnet: Der Satz über das weiße Kaninchen ist auf Englisch hervorgehoben, „her“ leuchtet, darunter steht die deutsche Übersetzung, in der „ihr“ unterstrichen ist.";
 
 export const de: Copy = {
   chrome: {
     store: "Laden im App Store",
     storeNote: "Die App gibt es auch auf Deutsch. Ihre Beschreibung im App Store ist auf Englisch.",
-    presets: "Vorlagen",
-    translations: "Übersetzungen",
+    presets: "Nacherzählen",
+    translations: "Übersetzen",
     disclaimer: "Nacherzählungen und Übersetzungen schreiben Sprachmodelle, und sie können sich irren. Wenn es darauf ankommt, prüfen Sie das Original.",
   },
 
   home: {
     title: "PDF und Bücher vorlesen lassen auf dem iPhone | Libratory",
     description: "Lassen Sie sich ein PDF, EPUB oder eine fotografierte Seite auf dem iPhone vorlesen, jedes gesprochene Wort hervorgehoben. Mit Zusammenfassung oder Übersetzung. Zuhören ist kostenlos, ohne Konto.",
+    tagline: "Nacherzählen & Übersetzen",
     kicker: "PDF und Bücher vorlesen lassen auf dem iPhone",
     headline: "Legen Sie ein Buch so ungern aus der Hand wie Ihr Handy.",
     line: "Ihr iPhone liest ein PDF, EPUB oder das Foto einer Seite vor, und jedes gesprochene Wort leuchtet auf. Stimme und Licht, mit denen Sie das Handy festhält, arbeiten jetzt für das, was Sie selbst lesen wollen.",
@@ -38,7 +40,7 @@ export const de: Copy = {
     },
     scenes: [
       {
-        title: "Hören Sie die Seite anders erzählt.",
+        title: "Hören Sie eine schwierige Seite so nacherzählt, wie Sie es möchten.",
         body: "Kernpunkte oder eine eigene Anweisung wie „erklär es einem Fünfjährigen“ oder „in englischen Reimversen“. Die Stimme liest die Nacherzählung in einem Bereich unter der Seite, und die Seite unterstreicht die Zeilen, aus denen sie stammt, und hebt die Schlüsselwörter hervor.",
         note: "Vorlagen laufen online und verbrauchen Guthaben. Die Seite wie gedruckt anzuhören ist kostenlos.",
         caption: "Im Video: eine englische Seite, auf Englisch einem Fünfjährigen erklärt.",
@@ -47,7 +49,7 @@ export const de: Copy = {
         plain: { width: 1170, height: 1440 },
         clip: CAPITAL_CLIP,
         href: "/de/presets/",
-        more: "Vorlagen",
+        more: "Nacherzählen",
       },
       {
         title: "Die Seite und ihre Übersetzung, beide hervorgehoben.",
@@ -59,7 +61,16 @@ export const de: Copy = {
         plain: { width: 1080, height: 1920 },
         clip: RABBIT_CLIP,
         href: "/de/translations/",
-        more: "Übersetzungen",
+        more: "Übersetzen",
+      },
+      {
+        title: "Fragen Sie, und sehen Sie den Satz, auf dem die Antwort beruht.",
+        body: "Stellen Sie eine Frage zur Seite, zum Kapitel oder zum ganzen Buch, getippt oder gesprochen, und erhalten Sie eine Antwort, die auf die Stellen verweist, aus denen sie stammt.",
+        note: "Fragen laufen online und verbrauchen Guthaben.",
+        caption: "Im Bild: eine englische Seite und eine Antwort auf Englisch.",
+        src: "/demos/ask.webp",
+        alt: ASK_ALT,
+        plain: { width: 1036, height: 1690 },
       },
     ],
     // The pages these lead to are in English only
@@ -67,8 +78,8 @@ export const de: Copy = {
     doors: [],
     small: "Zuhören ist kostenlos, mit den Stimmen, die schon auf Ihrem iPhone sind. Ohne Konto. Funktioniert ohne Internet. PDF, EPUB oder ein Foto der Seite.",
     footer: [
-      { href: "/de/presets/", label: "Vorlagen" },
-      { href: "/de/translations/", label: "Übersetzungen" },
+      { href: "/de/presets/", label: "Nacherzählen" },
+      { href: "/de/translations/", label: "Übersetzen" },
       { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
       { href: "/reader/support/", label: "Support (auf Englisch)" },
     ],
@@ -104,7 +115,7 @@ export const de: Copy = {
     small: "Kernpunkte und Vorlagen laufen online, brauchen ein Konto und Guthaben sowie iOS 26.2 oder neuer. Ihr Buch bleibt auf dem Telefon; gesendet wird nur die Passage, die nacherzählt wird.",
     footer: [
       { href: "/de/", label: "Start" },
-      { href: "/de/translations/", label: "Übersetzungen" },
+      { href: "/de/translations/", label: "Übersetzen" },
       { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
     ],
   },
@@ -137,7 +148,7 @@ export const de: Copy = {
     small: "Eigene Seiten zu übersetzen läuft online, braucht ein Konto und verbraucht Guthaben. Die Menüs der App gibt es auf Englisch, Bulgarisch und Deutsch.",
     footer: [
       { href: "/de/", label: "Start" },
-      { href: "/de/presets/", label: "Vorlagen" },
+      { href: "/de/presets/", label: "Nacherzählen" },
       { href: "/reader/privacy/", label: "Datenschutz (auf Englisch)" },
     ],
   },

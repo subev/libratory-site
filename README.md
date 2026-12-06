@@ -1,7 +1,7 @@
 # libratory.dev
 
 The site for [Libratory](https://github.com/subev/libratory) — `/` about the iPhone app, `/mac/` about
-the free desktop app, `/reader/` about Libratory Reader with the desktop app, `/learn/` for language
+the free desktop app, `/reader/` the full account of the iPhone and iPad app, `/learn/` for language
 learners.
 
 Vite + React + Tailwind 4, matching the app's `packages/web`. A static build with no router: a page

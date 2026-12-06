@@ -3,19 +3,21 @@ import { GERMAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "
 import type { Copy } from "../languages.ts";
 
 const CAPITAL_ALT = "A page of Marx’s Capital open in Libratory, “resold for £100+£10 or £110” strongly underlined and the lines around it lightly, and under it the pane Explain it to a five-year-old, “A man buys cotton for 100 pounds. Later he sells it for 110 pounds.”, with “Later” lit.";
+const ASK_ALT = "A page of Marx’s Capital open in Libratory, four lines about money in a crisis outlined on the page, and under it the answer to a question about them, “The text describes how, in a monetary crisis, money suddenly stops being a merely ideal measure and turns into hard cash”, with a play button and a box to ask a follow-up, typed or spoken.";
 const GERMAN_ALT = "A German reader for beginners from 1908, in Fraktur, open in Libratory with “ein Mann” lit in the first sentence, and under it the English, “Once upon a time there was a man”, with “man” lit.";
 
 export const en: Copy = {
   chrome: {
     store: "Download on the App Store",
-    presets: "Presets",
-    translations: "Translations",
+    presets: "Retell",
+    translations: "Translate",
     disclaimer: DISCLAIMER,
   },
 
   home: {
     title: "Text to speech for PDFs and books on iPhone | Libratory",
     description: "Read a PDF, EPUB or photographed page aloud on iPhone, each word lit as it is spoken. Hear a summary, or follow a translation. Listening is free, no account.",
+    tagline: "Retell & Translate · Read PDFs & paper books aloud",
     headline: "Make a book as hard to put down as your phone.",
     line: "Your phone holds you with a voice and words that light up. Libratory gives the same two things to what you chose to read.",
     free: "Listening is free.",
@@ -26,7 +28,7 @@ export const en: Copy = {
     },
     scenes: [
       {
-        title: "Hear the page told another way.",
+        title: "Hear a hard page retold your way.",
         body: "Key takeaways, or a line of your own like “explain it to a five-year-old” or “rhymed English verse”. The voice reads the retelling in a pane under the page, and the page underlines the lines it comes from, with the word lamp on the key words.",
         note: "Presets are online and use credit. Listening to the page as printed is free.",
         src: "/demos/capital-explained.webp",
@@ -34,7 +36,7 @@ export const en: Copy = {
         plain: { width: 1170, height: 1440 },
         clip: SIMPLE_CLIP,
         href: "/presets/",
-        more: "Presets",
+        more: "Retell",
       },
       {
         title: "The page and its translation, both lit.",
@@ -45,7 +47,15 @@ export const en: Copy = {
         plain: { width: 1170, height: 1620 },
         clip: GERMAN_CLIP,
         href: "/translations/",
-        more: "Translations",
+        more: "Translate",
+      },
+      {
+        title: "Ask, and see the sentence it rests on.",
+        body: "Ask a question about the page, the chapter or the whole book, typed or spoken, and get an answer that points to the passages it comes from.",
+        note: "Ask is online and uses credit.",
+        src: "/demos/ask.webp",
+        alt: ASK_ALT,
+        plain: { width: 1036, height: 1690 },
       },
     ],
     doorsTitle: "And what people read with it",
@@ -59,14 +69,14 @@ export const en: Copy = {
     small: "Listening is free with the voices already on your iPhone. No account. It works without internet. PDF, EPUB, or a photo of the page.",
     // Old links ending in /#download mean the Mac tool, so the id sits on the link that leads to it
     footer: [
-      { href: "/presets/", label: "Presets" },
-      { href: "/translations/", label: "Translations" },
+      { href: "/presets/", label: "Retell" },
+      { href: "/translations/", label: "Translate" },
       { href: "/books/", label: "Books" },
       { href: "/study/", label: "Study" },
       { href: "/documents/", label: "Documents" },
       { href: "/languages/", label: "Languages" },
       { href: "/articles/", label: "Articles" },
-      { href: "/reader/", label: "Libratory Reader" },
+      { href: "/reader/", label: "All features" },
       { href: "/mac/", label: "For your Mac", id: "download" },
       { href: "/reader/privacy/", label: "Privacy" },
       { href: "/reader/support/", label: "Support" },
@@ -102,7 +112,7 @@ export const en: Copy = {
     small: "Key takeaways and presets are online, need an account and credit, and need iOS 26.2 or later. Your book stays on your phone; only the passage being retold is sent.",
     footer: [
       { href: "/", label: "Home" },
-      { href: "/translations/", label: "Translations" },
+      { href: "/translations/", label: "Translate" },
       { href: "/study/", label: "Study" },
       { href: "/reader/privacy/", label: "Privacy" },
     ],
@@ -133,7 +143,7 @@ export const en: Copy = {
     small: "Translating your own pages is online, needs an account and uses credit. The app's own menus are in English, Bulgarian and German.",
     footer: [
       { href: "/", label: "Home" },
-      { href: "/presets/", label: "Presets" },
+      { href: "/presets/", label: "Retell" },
       { href: "/languages/", label: "Letters" },
       { href: "/learn/", label: "Two-language books" },
       { href: "/reader/privacy/", label: "Privacy" },

@@ -35,6 +35,8 @@ type PageCopy = {
   description: string;
   /** The words people search for; when present it is the page's h1 and the headline is display text */
   kicker?: string;
+  /** The App Store name and subtitle, shown above the headline so the two pages read as one product */
+  tagline?: string;
   headline: string;
   line: string;
   free: string;

@@ -7,6 +7,7 @@ export function Home({ language = "en" }: { language?: Language }) {
   return (
     <Landing
       kicker={copy.kicker}
+      tagline={copy.tagline}
       headline={copy.headline}
       line={copy.line}
       free={copy.free}
