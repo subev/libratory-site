@@ -1,9 +1,9 @@
 import { Eyebrow, Footer, Nav, REPO, Section, StoreCta } from "../components/Chrome.tsx";
-import { SIMPLE_CLIP } from "../components/clips.ts";
-import { ClipPlayer } from "../components/Media.tsx";
+import { HeroMedia } from "../components/Media.tsx";
 import { ReadAlongPhone } from "../components/phone.tsx";
 import { M4bPhone, MarksPhone, PlainEpubPhone } from "../components/ReaderScreens.tsx";
-import { ListeningPhone, TwoLanguages } from "../components/TwoLanguages.tsx";
+import { TwoLanguages } from "../components/TwoLanguages.tsx";
+import { en } from "../content/en.ts";
 
 const NAV = [
   { href: "/mac/#features", label: "Desktop app", wide: true },
@@ -84,7 +84,7 @@ export function Reader() {
               <p className="mt-4 text-ink-muted">Listening is free. Works offline. No account.</p>
               <StoreCta href="/mac/#download" label="Get the desktop app" />
             </div>
-            <ListeningPhone />
+            <HeroMedia name="reader" capture={en.presets.hero.capture} clip={en.presets.hero.clip} />
           </div>
         </section>
 
@@ -95,7 +95,14 @@ export function Reader() {
 
         <Section id="retell" title="Retell it your way." lead="Hear a page as Key takeaways, or the way you describe. The voice reads the retelling in a pane under the page.">
           <div className="flex flex-col items-center gap-10 sm:flex-row sm:items-start">
-            {SIMPLE_CLIP ? <div className="w-full max-w-[260px] flex-none sm:w-[280px] sm:max-w-none"><ClipPlayer clip={SIMPLE_CLIP} /></div> : null}
+            <img
+              src="/demos/presets-list.webp"
+              alt="How it reads in Libratory, open over a page of Capital: Read as printed, Key takeaways built in, and four presets marked yours, “Rhymed English verse”, “Explain it to a five-year-old”, “For an engineer” and “Only the argument, no examples”, then New preset…, Say or write how you want to listen."
+              width={1170}
+              height={2300}
+              loading="lazy"
+              className="w-full max-w-[280px] flex-none rounded-xl border border-edge shadow-[0_30px_80px_rgba(0,0,0,0.55)] sm:w-[280px]"
+            />
             <div className="flex flex-col gap-6">
               {RETELL.map((item) => (
                 <div key={item.title} className="border-l border-edge pl-5">

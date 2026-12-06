@@ -42,7 +42,7 @@ export const de: Copy = {
       {
         title: "Hören Sie eine schwierige Seite so nacherzählt, wie Sie es möchten.",
         body: "Kernpunkte oder eine eigene Anweisung wie „erklär es einem Fünfjährigen“ oder „in englischen Reimversen“. Die Stimme liest die Nacherzählung in einem Bereich unter der Seite, und die Seite unterstreicht die Zeilen, aus denen sie stammt, und hebt die Schlüsselwörter hervor.",
-        note: "Vorlagen laufen online und verbrauchen Guthaben. Die Seite wie gedruckt anzuhören ist kostenlos.",
+        note: "Nacherzählen läuft online und verbraucht Guthaben. Die Seite wie gedruckt anzuhören ist kostenlos.",
         caption: "Im Video: eine englische Seite, auf Englisch einem Fünfjährigen erklärt.",
         src: "/demos/capital-explained.webp",
         alt: CAPITAL_ALT,

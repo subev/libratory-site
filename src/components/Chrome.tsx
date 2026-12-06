@@ -31,16 +31,16 @@ export type Twin = { href: string; label: string; lang: string };
 export const DISCLAIMER = "Retellings and translations are written by language models and can be wrong. For anything that matters, check the original.";
 
 export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boolean; home?: string }) {
-  const style = "text-sm whitespace-nowrap transition-colors sm:text-[0.95rem]";
+  const style = "text-sm whitespace-nowrap transition-colors max-[359px]:text-xs sm:text-[0.95rem]";
 
   return (
     <header className="sticky top-0 z-20 border-b border-edge bg-page">
-      <nav className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4 sm:gap-6 sm:px-6">
-        <a href={home} className="flex items-center gap-2.5 sm:gap-3">
-          <Mark className="size-8 sm:size-9" />
-          <Wordmark className="text-sm sm:text-lg" />
+      <nav className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4 max-[359px]:gap-3 max-[359px]:px-3 sm:gap-6 sm:px-6">
+        <a href={home} className="flex items-center gap-2.5 max-[359px]:gap-2 sm:gap-3">
+          <Mark className="size-8 max-[359px]:size-7 sm:size-9" />
+          <Wordmark className="text-sm max-[359px]:text-[13px] max-[359px]:tracking-[0.2em] sm:text-lg" />
         </a>
-        <div className="ml-auto flex items-center gap-4 sm:gap-7">
+        <div className="ml-auto flex items-center gap-4 max-[359px]:gap-2.5 sm:gap-7">
           {links.map((link) => link.current ? (
             <span key={link.label} className={`${style} text-brass ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
           ) : (

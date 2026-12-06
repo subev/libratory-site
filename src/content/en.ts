@@ -30,7 +30,7 @@ export const en: Copy = {
       {
         title: "Hear a hard page retold your way.",
         body: "Key takeaways, or a line of your own like “explain it to a five-year-old” or “rhymed English verse”. The voice reads the retelling in a pane under the page, and the page underlines the lines it comes from, with the word lamp on the key words.",
-        note: "Presets are online and use credit. Listening to the page as printed is free.",
+        note: "Retelling is online and uses credit. Listening to the page as printed is free.",
         src: "/demos/capital-explained.webp",
         alt: CAPITAL_ALT,
         plain: { width: 1170, height: 1440 },

@@ -42,7 +42,7 @@ function Hero({ kicker, tagline, headline, line, free, note, demo, capture, clip
           {tagline ? (
             <p className="mb-3 text-sm font-medium tracking-wide text-balance text-brass">
               {tagline.split(" · ").map((part, index) => (
-                <span key={part}>{index ? " · " : null}<span className="whitespace-nowrap">{part}</span></span>
+                <span key={part}>{index ? <span className="hidden sm:inline"> · </span> : null}<span className="block whitespace-nowrap sm:inline">{part}</span></span>
               ))}
             </p>
           ) : null}

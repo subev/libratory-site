@@ -37,7 +37,7 @@ const OWN = [
 const QUESTIONS = [
   {
     q: "Is it free?",
-    a: "Yes. The iPhone app is free on the App Store, and the desktop app is free for personal use. Online models and voices are optional, and their providers charge for them.",
+    a: "Yes. The iPhone app is free on the App Store, and the desktop app is free for personal use. Online features are optional. In the iPhone app they use credit; in the desktop app you use your own provider key.",
   },
   {
     q: "Which languages can I learn?",

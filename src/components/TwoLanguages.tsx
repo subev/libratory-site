@@ -532,7 +532,7 @@ export function TwoLanguages() {
         Want to try one? The public shelf in the iPhone app has two-language editions to download: Frankenstein in English and Bulgarian, Alice in English and French, A Christmas Carol in English and Spanish, and Dr Jekyll and Mr Hyde in English and Italian. Each is narrated in both languages.
       </p>
       <p className="mt-4 font-mono text-[11.5px]/[1.6] text-ink-faint">
-        English read by Kokoro, a free voice in Libratory. German by Cartesia, a cloud voice you can add with your own key.
+        English read by Kokoro, a free voice in Libratory. German by Cartesia, a cloud voice you can add in the desktop app with your own key.
       </p>
     </div>
   );
