@@ -66,7 +66,7 @@ export const de: Copy = {
       {
         title: "Fragen Sie, und sehen Sie den Satz, auf dem die Antwort beruht.",
         body: "Stellen Sie eine Frage zur Seite, zum Kapitel oder zum ganzen Buch, getippt oder gesprochen, und erhalten Sie eine Antwort, die auf die Stellen verweist, aus denen sie stammt.",
-        note: "Fragen laufen online und verbrauchen Guthaben.",
+        note: "Für Antworten brauchen Sie eine Internetverbindung und Guthaben.",
         caption: "Im Bild: eine englische Seite und eine Antwort auf Englisch.",
         src: "/demos/ask.webp",
         alt: ASK_ALT,

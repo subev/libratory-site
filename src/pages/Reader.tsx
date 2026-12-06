@@ -81,7 +81,10 @@ export function Reader() {
                 sentence with its translation. Libratory reads PDFs, EPUBs and photographed pages aloud,
                 on the real page.
               </p>
-              <p className="mt-4 text-ink-muted">Listening is free. Works offline. No account.</p>
+              <p className="mt-4 text-ink-muted">
+                Listening as printed is free and works offline without an account. Retelling, translating
+                your own pages and Ask need internet and use credit.
+              </p>
               <StoreCta href="/mac/#download" label="Get the desktop app" />
             </div>
             <HeroMedia name="reader" capture={en.presets.hero.capture} clip={en.presets.hero.clip} />

@@ -49,7 +49,7 @@ const QUESTIONS = [
   },
   {
     q: "Do I need the internet?",
-    a: "Only to get a book. Reading and listening work offline, with no account.",
+    a: "Only to get a book or to make a new translation. A book that already has its translation reads and plays offline, with no account.",
   },
   {
     q: "Is there an Android app?",

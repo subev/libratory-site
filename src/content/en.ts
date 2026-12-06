@@ -93,7 +93,6 @@ export const en: Copy = {
       capture: { src: "/demos/capital-explained.webp", alt: CAPITAL_ALT, focus: "0%", plain: { width: 1170, height: 1440 } },
       clip: SIMPLE_CLIP,
     },
-    // The credit figure on each row is painted out until Petur says to show it; the screen as it is waits untracked as presets-list-credits.webp
     yours: [
       {
         title: "Key takeaways is only the start.",
