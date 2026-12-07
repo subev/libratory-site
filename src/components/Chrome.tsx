@@ -79,46 +79,85 @@ export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boo
   );
 }
 
-export function Footer({ links, twins = [], note = DISCLAIMER, social = SOCIAL_LABELS }: { links: Link[]; twins?: Twin[]; note?: string; social?: SocialLabels }) {
+const COLUMNS = ["listen", "apps", "help"] as const;
+type Column = (typeof COLUMNS)[number];
+
+/** The headings over the footer's columns, in the page's language */
+export type FooterHeadings = Record<Column, string>;
+
+export const FOOTER_HEADINGS: FooterHeadings = { listen: "Listen", apps: "Libratory", help: "Help" };
+
+function columnOf(href: string): Column {
+  if (href.startsWith(REPO) || /\/(privacy|support)\/$/.test(href)) return "help";
+  if (/^\/(?:[a-z]{2}\/)?(?:reader\/|mac\/)?$/.test(href)) return "apps";
+  return "listen";
+}
+
+export function Footer({ links, twins = [], note = DISCLAIMER, social = SOCIAL_LABELS, headings = FOOTER_HEADINGS }: {
+  links: Link[];
+  twins?: Twin[];
+  note?: string;
+  social?: SocialLabels;
+  headings?: FooterHeadings;
+}) {
+  const columns = COLUMNS.map((column) => ({ column, links: links.filter((link) => columnOf(link.href) === column) })).filter((group) => group.links.length);
+
   return (
     <footer className="border-t border-edge">
-      <div className="mx-auto flex max-w-5xl flex-col gap-5 px-6 pt-12 pb-6 text-[0.95rem] text-ink-faint sm:flex-row sm:items-center">
+      <div className="mx-auto flex max-w-5xl flex-col gap-10 px-6 pt-14 pb-10 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-center gap-3">
-          <Mark className="size-6" />
+          <Mark className="size-7" />
           <Wordmark className="text-ink-muted" />
         </div>
-        <div className="flex flex-wrap items-center gap-7 sm:ml-auto">
-          {links.map((link) => (
-            <a key={link.label} id={link.id} href={link.href} className="inline-flex items-center gap-2 transition-colors hover:text-brass">
-              {link.href === REPO ? <GitHubIcon className="size-4" /> : null}
-              {link.label}
-            </a>
+        <div className="grid grid-cols-2 gap-x-10 gap-y-9 sm:flex sm:gap-16">
+          {columns.map(({ column, links }) => (
+            <nav key={column} aria-labelledby={`footer-${column}`} className={links.length > 5 ? "max-sm:col-span-2" : ""}>
+              <h2 id={`footer-${column}`} className="text-xs uppercase tracking-[0.2em] text-ink-faint">{headings[column]}</h2>
+              <ul className={`mt-4 text-[0.95rem] ${links.length > 5 ? "columns-2 gap-x-10" : ""}`}>
+                {links.map((link) => (
+                  <li key={link.label} className="break-inside-avoid pb-3">
+                    <a id={link.id} href={link.href} className="inline-flex items-center gap-2 text-ink-muted transition-colors hover:text-brass">
+                      {link.href === REPO ? <GitHubIcon className="size-4" /> : null}
+                      {link.label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </nav>
           ))}
-          {twins.map((twin) => (
-            <a key={twin.lang} href={twin.href} lang={twin.lang} hrefLang={twin.lang} className="text-ink-muted transition-colors hover:text-brass">
-              {twin.label}
-            </a>
-          ))}
-          <div className="flex gap-2.5">
-            {SOCIAL.map((link) => (
-              <a
-                key={link.icon}
-                href={link.href}
-                target="_blank"
-                rel="noopener"
-                aria-label={social[link.icon]}
-                title={social[link.icon]}
-                className="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink transition-colors hover:border-brass hover:text-brass"
-              >
-                <Icon name={link.icon} className="size-5" />
-              </a>
-            ))}
+        </div>
+      </div>
+      <div className="mx-auto max-w-5xl px-6 pb-10">
+        <div className="flex flex-col gap-5 border-t border-edge pt-6 sm:flex-row sm:items-center sm:justify-between sm:gap-10">
+          <p className="max-w-xl text-sm text-ink-faint">{note}</p>
+          <div className="flex shrink-0 items-center gap-6 max-sm:order-first max-sm:justify-between">
+            {twins.length ? (
+              <div className="flex gap-5 text-[0.95rem]">
+                {twins.map((twin) => (
+                  <a key={twin.lang} href={twin.href} lang={twin.lang} hrefLang={twin.lang} className="text-ink-muted transition-colors hover:text-brass">
+                    {twin.label}
+                  </a>
+                ))}
+              </div>
+            ) : null}
+            <div className="-mr-3 flex">
+              {SOCIAL.map((link) => (
+                <a
+                  key={link.icon}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener"
+                  aria-label={social[link.icon]}
+                  title={social[link.icon]}
+                  className="inline-flex size-11 items-center justify-center text-ink-faint transition-colors hover:text-brass"
+                >
+                  <Icon name={link.icon} className="size-5" />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
       </div>
-      <p className="mx-auto max-w-5xl px-6 pb-10 text-sm text-ink-faint">
-        {note}
-      </p>
     </footer>
   );
 }

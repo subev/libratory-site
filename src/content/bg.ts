@@ -29,6 +29,7 @@ export const bg: Copy = {
       instagram: "Libratory в Instagram",
       linkedin: "Libratory в LinkedIn",
     },
+    headings: { listen: "Слушане", apps: "Libratory", help: "Помощ" },
   },
 
   home: {

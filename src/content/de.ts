@@ -29,6 +29,7 @@ export const de: Copy = {
       instagram: "Libratory auf Instagram",
       linkedin: "Libratory auf LinkedIn",
     },
+    headings: { listen: "Hören", apps: "Libratory", help: "Hilfe" },
   },
 
   home: {
