@@ -1,9 +1,16 @@
 import type { ReactNode } from "react";
+import { Icon, type IconName } from "./Icon.tsx";
 
 export const REPO = "https://github.com/subev/libratory";
 export const DOWNLOAD = "https://get.libratory.dev/mac";
 export const BREW = "brew install --cask subev/libratory/libratory";
 export const APP_STORE = "https://apps.apple.com/app/id6806798591";
+
+const SOCIAL: { href: string; label: string; icon: IconName }[] = [
+  { href: "https://www.facebook.com/profile.php?id=61597100545237", label: "Libratory on Facebook", icon: "facebook" },
+  { href: "https://www.instagram.com/libratory.app/", label: "Libratory on Instagram", icon: "instagram" },
+  { href: "https://www.linkedin.com/company/libratory/", label: "Libratory on LinkedIn", icon: "linkedin" },
+];
 
 export function Mark({ className = "size-8" }: { className?: string }) {
   return <img src="/mark-glow.svg" alt="" width={512} height={512} className={className} />;
@@ -71,7 +78,7 @@ export function Footer({ links, twins = [], note = DISCLAIMER }: { links: Link[]
           <Mark className="size-6" />
           <Wordmark className="text-ink-muted" />
         </div>
-        <div className="flex flex-wrap gap-7 sm:ml-auto">
+        <div className="flex flex-wrap items-center gap-7 sm:ml-auto">
           {links.map((link) => (
             <a key={link.label} id={link.id} href={link.href} className="inline-flex items-center gap-2 transition-colors hover:text-brass">
               {link.href === REPO ? <GitHubIcon className="size-4" /> : null}
@@ -83,6 +90,21 @@ export function Footer({ links, twins = [], note = DISCLAIMER }: { links: Link[]
               {twin.label}
             </a>
           ))}
+          <div className="flex gap-2.5">
+            {SOCIAL.map((link) => (
+              <a
+                key={link.icon}
+                href={link.href}
+                target="_blank"
+                rel="noopener"
+                aria-label={link.label}
+                title={link.label}
+                className="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink transition-colors hover:border-brass hover:text-brass"
+              >
+                <Icon name={link.icon} className="size-5" />
+              </a>
+            ))}
+          </div>
         </div>
       </div>
       <p className="mx-auto max-w-5xl px-6 pb-10 text-sm text-ink-faint">
