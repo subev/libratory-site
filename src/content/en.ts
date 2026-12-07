@@ -1,4 +1,4 @@
-import { DISCLAIMER } from "../components/Chrome.tsx";
+import { DISCLAIMER, SOCIAL_LABELS } from "../components/Chrome.tsx";
 import { GERMAN_CLIP, LITERAL_CLIP, SIMPLE_CLIP, VERSE_CLIP, VERSE_PAIR } from "../components/clips.ts";
 import type { Copy } from "../languages.ts";
 
@@ -12,6 +12,7 @@ export const en: Copy = {
     presets: "Retell",
     translations: "Translate",
     disclaimer: DISCLAIMER,
+    social: SOCIAL_LABELS,
   },
 
   home: {

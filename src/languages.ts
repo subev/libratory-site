@@ -1,4 +1,4 @@
-import { APP_STORE, type Link, type Twin } from "./components/Chrome.tsx";
+import { APP_STORE, type Link, type SocialLabels, type Twin } from "./components/Chrome.tsx";
 import type { PageChrome } from "./components/Landing.tsx";
 import type { Capture, Clip, ClipPairing } from "./components/Media.tsx";
 import type { Door, Said, Scene, Step } from "./components/Verse.tsx";
@@ -46,7 +46,7 @@ type PageCopy = {
 };
 
 export type Copy = {
-  chrome: { store: string; storeNote?: string; presets: string; translations: string; disclaimer: string };
+  chrome: { store: string; storeNote?: string; presets: string; translations: string; disclaimer: string; social: SocialLabels };
   home: PageCopy & { scenes: Scene[]; doorsTitle: string; doors: Door[] };
   presets: PageCopy & { yours: Scene[]; columns: Step[] };
   translations: PageCopy & {
@@ -87,6 +87,7 @@ export function chromeFor(topic: Topic, language: Language): PageChrome {
     // Storefront-neutral; English keeps its plain link
     store: { href: language === "en" ? APP_STORE : `${CAMPAIGN_STORE}&ct=site-${language}-${topic}&mt=8`, label: chrome.store, note: chrome.storeNote },
     disclaimer: chrome.disclaimer,
+    social: chrome.social,
     twins: built(topic).filter((twin) => twin !== language).map((twin): Twin => ({ href: path(topic, twin), label: NAMES[twin].name, lang: twin })),
   };
 }

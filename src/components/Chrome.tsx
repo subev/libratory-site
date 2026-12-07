@@ -1,16 +1,25 @@
 import type { ReactNode } from "react";
-import { Icon, type IconName } from "./Icon.tsx";
+import { Icon } from "./Icon.tsx";
 
 export const REPO = "https://github.com/subev/libratory";
 export const DOWNLOAD = "https://get.libratory.dev/mac";
 export const BREW = "brew install --cask subev/libratory/libratory";
 export const APP_STORE = "https://apps.apple.com/app/id6806798591";
 
-const SOCIAL: { href: string; label: string; icon: IconName }[] = [
-  { href: "https://www.facebook.com/profile.php?id=61597100545237", label: "Libratory on Facebook", icon: "facebook" },
-  { href: "https://www.instagram.com/libratory.app/", label: "Libratory on Instagram", icon: "instagram" },
-  { href: "https://www.linkedin.com/company/libratory/", label: "Libratory on LinkedIn", icon: "linkedin" },
-];
+const SOCIAL = [
+  { href: "https://www.facebook.com/profile.php?id=61597100545237", icon: "facebook" },
+  { href: "https://www.instagram.com/libratory.app/", icon: "instagram" },
+  { href: "https://www.linkedin.com/company/libratory/", icon: "linkedin" },
+] as const;
+
+/** The footer's social links as a screen reader names them, in the page's language */
+export type SocialLabels = Record<(typeof SOCIAL)[number]["icon"], string>;
+
+export const SOCIAL_LABELS: SocialLabels = {
+  facebook: "Libratory on Facebook",
+  instagram: "Libratory on Instagram",
+  linkedin: "Libratory on LinkedIn",
+};
 
 export function Mark({ className = "size-8" }: { className?: string }) {
   return <img src="/mark-glow.svg" alt="" width={512} height={512} className={className} />;
@@ -70,7 +79,7 @@ export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boo
   );
 }
 
-export function Footer({ links, twins = [], note = DISCLAIMER }: { links: Link[]; twins?: Twin[]; note?: string }) {
+export function Footer({ links, twins = [], note = DISCLAIMER, social = SOCIAL_LABELS }: { links: Link[]; twins?: Twin[]; note?: string; social?: SocialLabels }) {
   return (
     <footer className="border-t border-edge">
       <div className="mx-auto flex max-w-5xl flex-col gap-5 px-6 pt-12 pb-6 text-[0.95rem] text-ink-faint sm:flex-row sm:items-center">
@@ -97,8 +106,8 @@ export function Footer({ links, twins = [], note = DISCLAIMER }: { links: Link[]
                 href={link.href}
                 target="_blank"
                 rel="noopener"
-                aria-label={link.label}
-                title={link.label}
+                aria-label={social[link.icon]}
+                title={social[link.icon]}
                 className="inline-flex size-11 items-center justify-center rounded-full border border-edge-strong text-ink transition-colors hover:border-brass hover:text-brass"
               >
                 <Icon name={link.icon} className="size-5" />

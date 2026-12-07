@@ -24,6 +24,11 @@ export const bg: Copy = {
     presets: "Преразказ",
     translations: "Превод",
     disclaimer: "Преразказите и преводите се пишат от езикови модели и може да грешат. Когато е важно, проверете в оригинала.",
+    social: {
+      facebook: "Libratory във Facebook",
+      instagram: "Libratory в Instagram",
+      linkedin: "Libratory в LinkedIn",
+    },
   },
 
   home: {

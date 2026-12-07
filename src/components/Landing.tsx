@@ -1,4 +1,4 @@
-import { APP_STORE, Button, Footer, Nav, type Link, type Twin } from "./Chrome.tsx";
+import { APP_STORE, Button, Footer, Nav, type Link, type SocialLabels, type Twin } from "./Chrome.tsx";
 import type { ReactNode } from "react";
 import { HeroMedia, type Capture, type Clip, type ClipPairing } from "./Media.tsx";
 
@@ -10,6 +10,7 @@ export type PageChrome = {
   pitch: Link[];
   store: { href: string; label: string; note?: string };
   disclaimer?: string;
+  social?: SocialLabels;
   twins: Twin[];
 };
 
@@ -135,7 +136,7 @@ export function Landing({ kicker, tagline, headline, line, free, note, demo, cap
         {proofs ? <Proofs proofs={proofs} /> : null}
         {children}
       </main>
-      <Footer links={footer} twins={chrome.twins} note={chrome.disclaimer} />
+      <Footer links={footer} twins={chrome.twins} note={chrome.disclaimer} social={chrome.social} />
     </>
   );
 }

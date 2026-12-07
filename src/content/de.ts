@@ -24,6 +24,11 @@ export const de: Copy = {
     presets: "Nacherzählen",
     translations: "Übersetzen",
     disclaimer: "Nacherzählungen und Übersetzungen schreiben Sprachmodelle, und sie können sich irren. Wenn es darauf ankommt, prüfen Sie das Original.",
+    social: {
+      facebook: "Libratory auf Facebook",
+      instagram: "Libratory auf Instagram",
+      linkedin: "Libratory auf LinkedIn",
+    },
   },
 
   home: {
