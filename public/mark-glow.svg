@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape" width="1024" height="1024" viewBox="0 0 1000 1000" role="img" aria-labelledby="logo-title logo-description">
+<title id="logo-title">Eye, person, sound waves and cube book — glowing mark</title>
+<desc id="logo-description">Editable vector artwork, three lines per page; no embedded bitmap. Glow effects, where present, are separate from the primary artwork.</desc>
+<defs>
+  <linearGradient id="wave-gold" gradientUnits="userSpaceOnUse" x1="140" y1="0" x2="860" y2="0">
+    <stop offset="0" stop-color="#b64a19"/><stop offset=".18" stop-color="#f78019"/><stop offset=".36" stop-color="#ffaf37"/><stop offset=".5" stop-color="#ffe2a0"/><stop offset=".64" stop-color="#ffaf37"/><stop offset=".82" stop-color="#f78019"/><stop offset="1" stop-color="#b64a19"/>
+  </linearGradient>
+  <linearGradient id="middle-wave-gold" gradientUnits="userSpaceOnUse" x1="310" y1="0" x2="690" y2="0">
+    <stop stop-color="#c25a1c"/><stop offset=".22" stop-color="#ff9729"/><stop offset=".5" stop-color="#ffe6aa"/><stop offset=".78" stop-color="#ff9729"/><stop offset="1" stop-color="#c25a1c"/>
+  </linearGradient>
+  <linearGradient id="inner-wave-gold" gradientUnits="userSpaceOnUse" x1="382" y1="0" x2="618" y2="0">
+    <stop stop-color="#ce601d"/><stop offset=".24" stop-color="#ffac45"/><stop offset=".5" stop-color="#ffe9b5"/><stop offset=".76" stop-color="#ffac45"/><stop offset="1" stop-color="#ce601d"/>
+  </linearGradient>
+  <radialGradient id="head-gold" cx="43%" cy="30%" r="72%">
+    <stop stop-color="#fff5ce"/><stop offset=".44" stop-color="#ffd675"/><stop offset=".82" stop-color="#ffa029"/><stop offset="1" stop-color="#ed7315"/>
+  </radialGradient>
+  <linearGradient id="left-arm-gold" gradientUnits="userSpaceOnUse" x1="220" y1="332" x2="510" y2="469">
+    <stop stop-color="#ac4615"/><stop offset=".35" stop-color="#f68d2a"/><stop offset=".64" stop-color="#ffbc50"/><stop offset="1" stop-color="#df6414"/>
+  </linearGradient>
+  <linearGradient id="right-arm-gold" gradientUnits="userSpaceOnUse" x1="788" y1="332" x2="500" y2="558">
+    <stop stop-color="#ad4815"/><stop offset=".32" stop-color="#ff982a"/><stop offset=".62" stop-color="#ffe29a"/><stop offset=".83" stop-color="#ffb43e"/><stop offset="1" stop-color="#e77217"/>
+  </linearGradient>
+  <linearGradient id="book-gold" gradientUnits="userSpaceOnUse" x1="500" y1="390" x2="500" y2="890">
+    <stop stop-color="#fff4d6"/><stop offset=".35" stop-color="#ffe9b7"/><stop offset=".74" stop-color="#ffd58d"/><stop offset="1" stop-color="#ffdfaa"/>
+  </linearGradient>
+  <linearGradient id="page-gold" gradientUnits="userSpaceOnUse" x1="253" y1="480" x2="466" y2="628">
+    <stop stop-color="#fff2d1"/><stop offset=".4" stop-color="#ffe1a2"/><stop offset=".78" stop-color="#ffbf69"/><stop offset="1" stop-color="#dc792a"/>
+  </linearGradient>
+  <filter id="ambient-bloom" x="-40%" y="-50%" width="180%" height="200%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="17" result="blur"/>
+    <feFlood flood-color="#ef5b0b" flood-opacity=".72" result="tint"/>
+    <feComposite in="tint" in2="blur" operator="in"/>
+  </filter>
+  <filter id="edge-bloom" x="-35%" y="-45%" width="170%" height="190%" color-interpolation-filters="sRGB">
+    <feGaussianBlur in="SourceAlpha" stdDeviation="5.2" result="blur"/>
+    <feFlood flood-color="#ff9a2c" flood-opacity=".85" result="tint"/>
+    <feComposite in="tint" in2="blur" operator="in"/>
+  </filter>
+  <radialGradient id="tile-bg" cx="50%" cy="42%" r="72%">
+    <stop stop-color="#321204"/><stop offset=".5" stop-color="#1b0c08"/><stop offset="1" stop-color="#100b09"/>
+  </radialGradient>
+  <radialGradient id="tile-halo" cx="50%" cy="50%" r="50%">
+    <stop stop-color="#bc3e06" stop-opacity=".18"/><stop offset=".6" stop-color="#a42c02" stop-opacity=".07"/><stop offset="1" stop-color="#a42c02" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="tile-rim" x1="0" y1="0" x2="0" y2="1" gradientUnits="objectBoundingBox">
+    <stop stop-color="#70432e"/><stop offset=".35" stop-color="#32201a"/><stop offset=".75" stop-color="#28160f"/><stop offset="1" stop-color="#4d2b1d"/>
+  </linearGradient>
+</defs>
+<g id="emblem" inkscape:label="Emblem" >
+<g id="glow-effects" inkscape:label="Glow effects — toggle to hide" inkscape:groupmode="layer" >
+<g filter="url(#ambient-bloom)" inkscape:label="Broad orange halo">
+<use xlink:href="#wave-person-art"/>
+<use xlink:href="#book-art"/>
+</g>
+<g filter="url(#edge-bloom)" inkscape:label="Warm edge glow">
+<use xlink:href="#wave-person-art"/>
+<use xlink:href="#book-art"/>
+</g>
+</g>
+<g id="wave-person-art" inkscape:label="Eye, sound waves and person" inkscape:groupmode="layer" >
+<g id="eye-waves" inkscape:label="Eye and sound waves" >
+<path id="outer-eye-arc" d="M 140,330 C 243,212 372,106 500,106 C 628,106 757,212 860,330 C 737,213 618,139 500,139 C 382,139 263,213 140,330 Z" fill="url(#wave-gold)"/>
+<path id="middle-sound-wave" d="M 310,297 C 352,231 426,183 500,183 C 574,183 648,231 690,297 C 629,239 561,209 500,209 C 439,209 371,239 310,297 Z" fill="url(#middle-wave-gold)"/>
+<path id="inner-sound-wave" d="M 382,322 C 414,280 459,258 500,258 C 541,258 586,280 618,322 C 577,288 537,278 500,278 C 463,278 423,288 382,322 Z" fill="url(#inner-wave-gold)"/>
+</g>
+<g id="person" inkscape:label="Person / pupil and raised arms" >
+<circle id="pupil-head" cx="500" cy="350" r="34" fill="url(#head-gold)"/>
+<path id="left-raised-arm" d="M 220,332 C 303,330 387,384 454,420 C 473,430 492,437 510,434 C 502,446 489,455 477,469 C 418,435 299,347 220,332 Z" fill="url(#left-arm-gold)"/>
+<path id="right-raised-arm" d="M 788,332 C 692,331 574,389 520,445 C 487,480 485,526 500,558 C 507,516 541,479 591,442 C 655,394 734,341 788,332 Z" fill="url(#right-arm-gold)"/>
+</g>
+</g>
+<g id="book-art" inkscape:label="Book — outline and six page lines" inkscape:groupmode="layer" >
+<g id="book-outline" inkscape:label="Cube book outline and spine" fill="none" stroke="url(#book-gold)" stroke-width="31" stroke-linecap="round" stroke-linejoin="round">
+<path id="book-outer-outline" d="M 500,574 C 500,552 484,539 463,527 L 222,400 Q 196,385 196,418 L 196,690 Q 196,703 209,711 L 486,869 Q 500,878 514,869 L 791,711 Q 804,703 804,690 L 804,418 Q 804,385 778,400 L 537,527 C 516,539 500,552 500,574 Z" />
+<path id="book-center-spine" d="M 500,574 L 500,874" />
+</g>
+<g id="left-page-lines" inkscape:label="Left page — three lines" >
+<path id="left-page-line-1" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(0 0)" fill="url(#page-gold)"/>
+<path id="left-page-line-2" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(0 68)" fill="url(#page-gold)"/>
+<path id="left-page-line-3" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(0 136)" fill="url(#page-gold)"/>
+</g>
+<g id="right-page-lines" inkscape:label="Right page — three lines" >
+<path id="right-page-line-1" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(1000 0) scale(-1 1)" fill="url(#page-gold)"/>
+<path id="right-page-line-2" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(1000 68) scale(-1 1)" fill="url(#page-gold)"/>
+<path id="right-page-line-3" d="M 253,480 C 265,507 326,532 380,559 C 426,582 459,599 466,628 C 436,606 398,592 348,567 C 297,543 257,523 253,480 Z" transform="translate(1000 136) scale(-1 1)" fill="url(#page-gold)"/>
+</g>
+</g>
+</g>
+</svg>
