@@ -24,7 +24,6 @@ const STEPS = [
 
 const NAV = [
   { href: "/mac/", label: "For your Mac", current: true, wide: true },
-  { href: "/", label: "iPhone" },
   { href: "#download", label: "Download" },
 ];
 
@@ -38,7 +37,7 @@ const FOOT = [
 export function Mac() {
   return (
     <>
-      <Nav links={NAV} source store={{ href: APP_STORE, label: "Get the app" }} />
+      <Nav links={NAV} source store={{ href: APP_STORE, label: "iPhone app" }} />
       <main>
         <section className="lamplight border-b border-edge">
           <div className="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center sm:pt-20 sm:pb-24">
