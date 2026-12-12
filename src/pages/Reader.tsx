@@ -1,4 +1,4 @@
-import { Eyebrow, Footer, Nav, REPO, Section, StoreCta } from "../components/Chrome.tsx";
+import { APP_STORE, Button, Eyebrow, Footer, Nav, REPO, Section } from "../components/Chrome.tsx";
 import { HeroMedia } from "../components/Media.tsx";
 import { ReadAlongPhone } from "../components/phone.tsx";
 import { M4bPhone, MarksPhone, PlainEpubPhone } from "../components/ReaderScreens.tsx";
@@ -67,7 +67,7 @@ function Trio({ items }: { items: { title: string; body: string }[] }) {
 export function Reader() {
   return (
     <>
-      <Nav links={NAV} />
+      <Nav links={NAV} store={{ href: APP_STORE, label: "Get the app" }} />
       <main>
         <section className="lamplight-hero border-b border-edge">
           <div className="mx-auto grid max-w-5xl items-center gap-14 px-6 pt-16 pb-20 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">
@@ -85,7 +85,10 @@ export function Reader() {
                 Listening as printed is free and works offline without an account. Retelling, translating
                 your own pages and Ask need internet and use credit.
               </p>
-              <StoreCta href="/mac/#download" label="Get the desktop app" />
+              <div className="mt-9 flex flex-wrap gap-4">
+                <Button href={APP_STORE}>Download on the App Store</Button>
+                <Button href="#listening" variant="ghost">See it read a page</Button>
+              </div>
             </div>
             <HeroMedia name="reader" capture={en.presets.hero.capture} clip={en.presets.hero.clip} />
           </div>
@@ -195,7 +198,10 @@ export function Reader() {
             <p className="mt-5 max-w-2xl text-lg text-ink-secondary">
               Listening is free, with the voices already on your iPhone. No account.
             </p>
-            <StoreCta href="/mac/#download" label="Get the desktop app" />
+            <Button href={APP_STORE}>Download on the App Store</Button>
+            <p className="mt-6 text-[0.95rem] text-ink-faint">
+              iPhone and iPad, iOS 15.6 or later · Free · <a href="/reader/privacy/" className="text-brass hover:text-ember-bright">privacy policy</a>
+            </p>
           </div>
         </section>
       </main>
