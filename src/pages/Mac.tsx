@@ -44,20 +44,16 @@ export function Mac() {
           <div className="mx-auto max-w-5xl px-6 pt-16 pb-20 text-center sm:pt-20 sm:pb-24">
             <Mark className="mx-auto size-14" />
             <Wordmark className="mt-6 block text-2xl text-ink sm:text-3xl" />
-            <a
-              href="/reader/#two-languages"
-              className="group mt-7 inline-flex min-h-9 items-center gap-2.5 rounded-full border border-brass/35 bg-brass/4 py-1 pr-3.5 pl-1 text-[0.95rem] text-ink-secondary transition-colors hover:border-brass/60 hover:bg-brass/8"
-            >
-              <span className="rounded-full bg-brass px-2 py-0.5 font-sans text-[11px] font-semibold tracking-[0.06em] text-[#1a1408] uppercase">New</span>
-              Read a book in two languages on your iPhone
-              <span className="text-brass">→</span>
-            </a>
+            <Eyebrow>The desktop app · Mac, Linux and Windows</Eyebrow>
             <h1 className="mx-auto mt-7 max-w-3xl text-4xl tracking-tight sm:text-6xl">
               Turn your books into audiobooks. For free.
             </h1>
             <p className="mx-auto mt-6 max-w-xl text-lg text-ink-secondary">
               Add a PDF. Pick a voice. Listen and follow the words on the page.
               Translate a book and hear it in both languages, too.
+            </p>
+            <p className="mx-auto mt-4 max-w-xl text-[0.95rem] text-ink-muted">
+              Only want to listen on your phone? <a href="/reader/" className="text-brass hover:text-ember-bright">The iPhone app reads a PDF aloud with nothing to make first →</a>
             </p>
             <div className="mt-8 flex flex-wrap justify-center gap-4">
               <DownloadButton />
