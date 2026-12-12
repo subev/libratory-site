@@ -54,16 +54,16 @@ export function Nav({ links, source, home = "/", store }: { links: Link[]; sourc
       <nav className="mx-auto flex h-16 max-w-5xl items-center gap-4 px-4 max-[359px]:gap-3 max-[359px]:px-3 sm:gap-6 sm:px-6">
         <a href={home} className="flex items-center gap-2.5 max-[359px]:gap-2 sm:gap-3">
           <Mark className="size-8 max-[359px]:size-7 sm:size-9" />
-          <Wordmark className="text-sm max-[359px]:text-[13px] max-[359px]:tracking-[0.2em] sm:text-lg" />
+          <Wordmark className={`text-sm max-[359px]:text-[13px] max-[359px]:tracking-[0.2em] sm:text-lg ${store ? "max-[479px]:hidden" : ""}`} />
         </a>
         <div className="ml-auto flex items-center gap-4 max-[359px]:gap-2.5 sm:gap-7">
           {links.map((link) => link.current ? (
-            <span key={link.label} className={`${style} text-brass max-[399px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
+            <span key={link.label} className={`${style} text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
           ) : (
             <a
               key={link.label}
               href={link.href}
-              className={`${style} text-ink-muted hover:text-brass max-[399px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}
+              className={`${style} text-ink-muted hover:text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}
             >
               {link.label}
             </a>
