@@ -197,7 +197,7 @@ export function Reader() {
             <p className="mt-5 max-w-2xl text-lg text-ink-secondary">
               Listening is free, with the voices already on your iPhone. No account.
             </p>
-            <Button href={APP_STORE}>Download on the App Store</Button>
+            <div className="mt-9"><Button href={APP_STORE}>Download on the App Store</Button></div>
             <p className="mt-6 text-[0.95rem] text-ink-faint">
               iPhone and iPad, iOS 15.6 or later · Free · <a href="/reader/privacy/" className="text-brass hover:text-ember-bright">privacy policy</a>
             </p>
