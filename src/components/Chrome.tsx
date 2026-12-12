@@ -46,7 +46,7 @@ export type Twin = { href: string; label: string; lang: string };
 
 export const DISCLAIMER = "Retellings and translations are written by language models and can be wrong. For anything that matters, check the original.";
 
-export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boolean; home?: string }) {
+export function Nav({ links, source, home = "/", store }: { links: Link[]; source?: boolean; home?: string; store?: Link }) {
   const style = "text-sm whitespace-nowrap transition-colors max-[359px]:text-xs sm:text-[0.95rem]";
 
   return (
@@ -58,16 +58,17 @@ export function Nav({ links, source, home = "/" }: { links: Link[]; source?: boo
         </a>
         <div className="ml-auto flex items-center gap-4 max-[359px]:gap-2.5 sm:gap-7">
           {links.map((link) => link.current ? (
-            <span key={link.label} className={`${style} text-brass ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
+            <span key={link.label} className={`${style} text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
           ) : (
             <a
               key={link.label}
               href={link.href}
-              className={`${style} text-ink-muted hover:text-brass ${link.wide ? "hidden min-[520px]:inline" : ""}`}
+              className={`${style} text-ink-muted hover:text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}
             >
               {link.label}
             </a>
           ))}
+          {store ? <a href={store.href} className={`${style} whitespace-nowrap rounded-sm bg-ember px-3 py-2 font-medium text-[#16140f] hover:bg-ember-bright max-[359px]:px-2`}>{store.label}</a> : null}
           {source ? (
             <a href={REPO} className={`${style} hidden text-ink-muted hover:text-brass sm:inline-flex`} aria-label="Source on GitHub" title="Source on GitHub">
               <GitHubIcon />

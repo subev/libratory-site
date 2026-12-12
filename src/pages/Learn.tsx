@@ -60,7 +60,7 @@ const QUESTIONS = [
 export function Learn() {
   return (
     <>
-      <Nav links={NAV} />
+      <Nav links={NAV} store={{ href: APP_STORE, label: "Get the app" }} />
       <main>
         <section className="lamplight-hero border-b border-edge">
           <div className="mx-auto grid max-w-5xl items-center gap-14 px-6 pt-16 pb-20 [grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))]">

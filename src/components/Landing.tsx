@@ -131,7 +131,7 @@ export function Landing({ kicker, tagline, headline, line, free, note, demo, cap
 }) {
   return (
     <>
-      <Nav links={chrome.pitch} home={chrome.home} />
+      <Nav links={chrome.pitch} home={chrome.home} store={{ ...chrome.store, label: "Get the app" }} />
       <main>
         <Hero kicker={kicker} tagline={tagline} headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
         {proofs ? <Proofs proofs={proofs} /> : null}
