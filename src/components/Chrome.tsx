@@ -58,12 +58,12 @@ export function Nav({ links, source, home = "/", store }: { links: Link[]; sourc
         </a>
         <div className="ml-auto flex items-center gap-4 max-[359px]:gap-2.5 sm:gap-7">
           {links.map((link) => link.current ? (
-            <span key={link.label} className={`${style} text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
+            <span key={link.label} className={`${style} text-brass max-[399px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}>{link.label}</span>
           ) : (
             <a
               key={link.label}
               href={link.href}
-              className={`${style} text-ink-muted hover:text-brass max-[359px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}
+              className={`${style} text-ink-muted hover:text-brass max-[399px]:hidden ${link.wide ? "hidden min-[520px]:inline" : ""}`}
             >
               {link.label}
             </a>

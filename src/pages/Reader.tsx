@@ -8,7 +8,6 @@ import { en } from "../content/en.ts";
 const NAV = [
   { href: "/mac/#features", label: "Desktop app", wide: true },
   { href: "/reader/", label: "iPhone", current: true },
-  { href: "#get", label: "Get the app" },
 ];
 
 const FOOT = [
