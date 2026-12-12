@@ -8,7 +8,7 @@ export type Proof = { title: string; body: string };
 export type PageChrome = {
   home: string;
   pitch: Link[];
-  store: { href: string; label: string; note?: string };
+  store: { href: string; label: string; note?: string; action: string };
   disclaimer?: string;
   social?: SocialLabels;
   headings?: FooterHeadings;
@@ -104,7 +104,7 @@ const PITCH = [
 const ENGLISH = (demo: string): PageChrome => ({
   home: "/",
   pitch: PITCH.map((link) => ({ ...link, current: link.href === `/${demo}/` })),
-  store: { href: APP_STORE, label: "Download on the App Store" },
+  store: { href: APP_STORE, label: "Download on the App Store", action: "Get the app" },
   twins: [],
 });
 
@@ -131,7 +131,7 @@ export function Landing({ kicker, tagline, headline, line, free, note, demo, cap
 }) {
   return (
     <>
-      <Nav links={chrome.pitch} home={chrome.home} store={{ ...chrome.store, label: "Get the app" }} />
+      <Nav links={chrome.pitch} home={chrome.home} store={{ ...chrome.store, label: chrome.store.action }} />
       <main>
         <Hero kicker={kicker} tagline={tagline} headline={headline} line={line} free={free} note={note} demo={demo} capture={capture} clip={clip} pair={pair} caption={caption} store={chrome.store} long={long} />
         {proofs ? <Proofs proofs={proofs} /> : null}

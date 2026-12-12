@@ -20,6 +20,7 @@ const RABBIT_ALT = "Eine Seite aus „Alice im Wunderland“ von 1872, in Librat
 export const de: Copy = {
   chrome: {
     store: "Laden im App Store",
+    storeAction: "App laden",
     storeNote: "Die App gibt es auch auf Deutsch. Ihre Beschreibung im App Store ist auf Englisch.",
     presets: "Nacherzählen",
     translations: "Übersetzen",

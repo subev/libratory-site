@@ -9,6 +9,7 @@ const GERMAN_ALT = "A German reader for beginners from 1908, in Fraktur, open in
 export const en: Copy = {
   chrome: {
     store: "Download on the App Store",
+    storeAction: "Get the app",
     presets: "Retell",
     translations: "Translate",
     disclaimer: DISCLAIMER,

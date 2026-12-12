@@ -20,6 +20,7 @@ const RABBIT_ALT = "Страница от „Алиса в Страната на
 export const bg: Copy = {
   chrome: {
     store: "Изтеглете от App Store",
+    storeAction: "Изтегли",
     storeNote: "Приложението е и на български. Описанието му в App Store е на английски.",
     presets: "Преразказ",
     translations: "Превод",

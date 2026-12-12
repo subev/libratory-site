@@ -46,7 +46,7 @@ type PageCopy = {
 };
 
 export type Copy = {
-  chrome: { store: string; storeNote?: string; presets: string; translations: string; disclaimer: string; social: SocialLabels; headings: FooterHeadings };
+  chrome: { store: string; storeAction: string; storeNote?: string; presets: string; translations: string; disclaimer: string; social: SocialLabels; headings: FooterHeadings };
   home: PageCopy & { scenes: Scene[]; doorsTitle: string; doors: Door[] };
   presets: PageCopy & { yours: Scene[]; columns: Step[] };
   translations: PageCopy & {
@@ -85,7 +85,7 @@ export function chromeFor(topic: Topic, language: Language): PageChrome {
     home: path("home", language),
     pitch: (["presets", "translations"] as const).map((pitch) => ({ href: path(pitch, language), label: chrome[pitch], current: pitch === topic })),
     // Storefront-neutral; English keeps its plain link
-    store: { href: language === "en" ? APP_STORE : `${CAMPAIGN_STORE}&ct=site-${language}-${topic}&mt=8`, label: chrome.store, note: chrome.storeNote },
+    store: { href: language === "en" ? APP_STORE : `${CAMPAIGN_STORE}&ct=site-${language}-${topic}&mt=8`, label: chrome.store, note: chrome.storeNote, action: chrome.storeAction },
     disclaimer: chrome.disclaimer,
     social: chrome.social,
     headings: chrome.headings,
