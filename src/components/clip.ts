@@ -6,17 +6,33 @@ const HAVE_CURRENT_DATA = 2;
 // One voice at a time on a page: whichever the visitor starts stops the rest
 const voices = new Set<() => void>();
 
+/** Joins the page's one voice: `stop` silences this player, and the returned function silences every other */
+export function useOneVoice(stop: () => void) {
+  useEffect(() => {
+    voices.add(stop);
+    return () => {
+      voices.delete(stop);
+    };
+  }, [stop]);
+
+  return useCallback(() => {
+    for (const other of voices) if (other !== stop) other();
+  }, [stop]);
+}
+
 /**
  * A narration clip that drives a demo's clock. It plays muted until the visitor has interacted,
  * and when the browser refuses or the clip is still loading, the clock runs off the wall instead.
  * Switching `url` keeps the clock where it is, so a caller switching clips seeks too.
  */
-export function useClip({ url, length, inView, autoStart }: {
+export function useClip({ url, length, inView, autoStart, once = false }: {
   url: string;
   /** Where the wall clock wraps until the clip's own duration is known */
   length: number;
   inView: boolean;
   autoStart: boolean;
+  /** Stop at the end instead of going round again */
+  once?: boolean;
 }) {
   const audioRef = useRef<HTMLAudioElement>(null);
   const reduced = useReducedMotion();
@@ -104,6 +120,10 @@ export function useClip({ url, length, inView, autoStart }: {
     const tick = () => {
       raf = requestAnimationFrame(tick);
       const audio = audioRef.current;
+      if (once && audio?.ended) {
+        setPlaying(false);
+        return;
+      }
       // paused flips false the instant play() is called and stays false all through buffering, so
       // readyState is what actually says the element is producing time
       if (audio && !audio.paused && audio.readyState >= HAVE_CURRENT_DATA) {
@@ -119,39 +139,42 @@ export function useClip({ url, length, inView, autoStart }: {
         if (!wallClock.current) wallClock.current = { stamp: performance.now(), from: msRef.current };
         const loop = audio && audio.duration > 0 ? audio.duration * 1000 : length;
         const { stamp, from } = wallClock.current;
-        msRef.current = (from + performance.now() - stamp) % loop;
+        const at = from + performance.now() - stamp;
+        if (once && at >= loop) {
+          msRef.current = loop;
+          setMs(loop);
+          setPlaying(false);
+          return;
+        }
+        msRef.current = at % loop;
       }
       setMs(msRef.current);
     };
     raf = requestAnimationFrame(tick);
     return () => cancelAnimationFrame(raf);
-  }, [shouldPlay, inView, length]);
+  }, [shouldPlay, inView, length, once]);
 
   const stop = useCallback(() => setPlaying(false), []);
-  useEffect(() => {
-    voices.add(stop);
-    return () => {
-      voices.delete(stop);
-    };
-  }, [stop]);
+  const silenceOthers = useOneVoice(stop);
 
   // A press on play or on a word asks to hear it, and is itself the gesture that allows sound —
   // unless the visitor has already set the sound themselves
   const play = useCallback(() => {
-    for (const other of voices) if (other !== stop) other();
+    silenceOthers();
     if (!upgraded.current) {
       upgraded.current = true;
       setSoundOn(true);
     }
     setPlaying(true);
-  }, [stop]);
+  }, [silenceOthers]);
 
   const toggleSound = useCallback(() => {
     upgraded.current = true;
     setSoundOn((on) => !on);
   }, []);
 
-  const seek = useCallback((at: number) => {
+  /** Moves the clock to `at` and plays from there, or with `andPlay` false only moves it */
+  const seek = useCallback((at: number, andPlay = true) => {
     const audio = audioRef.current;
     msRef.current = at;
     setMs(at);
@@ -159,9 +182,9 @@ export function useClip({ url, length, inView, autoStart }: {
     if (wallClock.current) wallClock.current = { stamp: performance.now(), from: at };
     if (audio) {
       audio.currentTime = at / 1000;
-      audio.play().catch(() => {});
+      if (andPlay) audio.play().catch(() => {});
     }
-    play();
+    if (andPlay) play();
   }, [play]);
 
   return { audioRef, src, ms, playing: isPlaying, play, pause: stop, soundOn, toggleSound, seek };

@@ -9,4 +9,7 @@ export { Study } from "./pages/Study.tsx";
 export { Books } from "./pages/Books.tsx";
 export { Presets } from "./pages/Presets.tsx";
 export { Translations } from "./pages/Translations.tsx";
+export { Compare } from "./pages/Compare.tsx";
+export { CompareReader } from "./pages/CompareReader.tsx";
+export { HUB, HUB_HEAD, NAMED, READERS } from "./content/compare.ts";
 export { blanks, built, copyFor, NAMES, path } from "./languages.ts";

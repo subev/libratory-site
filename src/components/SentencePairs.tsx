@@ -10,18 +10,18 @@ const ROLE: Record<Lang, string> = { de: "The language you are learning", en: "Y
 const TIMES = ["once", "twice", "three times", "four times", "five times"];
 
 // The first sentence of each clip, cut between its last word and the next sentence's first
-const SPAN: Record<Lang, [number, number]> = { de: [0, 4600], en: [150, 5500] };
+export const SPAN: Record<Lang, [number, number]> = { de: [0, 4600], en: [150, 5500] };
 const SENTENCE: Record<Lang, string> = {
   de: TEXT.de[0]!.split(" ").map((w) => w.split("|")[0]).join(" "),
   en: TEXT.en[0]!.split(" ").map((w) => w.split("|")[0]).join(" "),
 };
 
-type Voice = { speed: number; plays: number; gap: boolean };
-type Part = { lang: Lang; ms: number; gap: boolean; speed: number };
+export type Voice = { speed: number; plays: number; gap: boolean };
+export type Part = { lang: Lang; ms: number; gap: boolean; speed: number };
 
 /** One sentence as Sentence pairs reads it: every play of the first language, then the other's.
  * A gap the length of the sentence follows the last play, as the reader's 100% pause does. */
-function parts(first: Lang, voices: Record<Lang, Voice>): Part[] {
+export function parts(first: Lang, voices: Record<Lang, Voice>): Part[] {
   const order: Lang[] = first === "de" ? ["de", "en"] : ["en", "de"];
   return order.flatMap((lang) => {
     const { speed, plays, gap } = voices[lang];

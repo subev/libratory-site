@@ -51,7 +51,7 @@ export function find(side: Lang, group: string): Moment {
 
 export type Narration = keyof typeof CLIPS;
 
-function momentAt(clip: Clip, t: number): Moment {
+export function momentAt(clip: Clip, t: number): Moment {
   let at = clip.steps[0]!;
   for (const step of clip.steps) {
     if (step[3] > t) break;
@@ -61,7 +61,7 @@ function momentAt(clip: Clip, t: number): Moment {
   return { side, sentence, word };
 }
 
-function wordStart(clip: Clip, { side, sentence, word }: Moment) {
+export function wordStart(clip: Clip, { side, sentence, word }: Moment) {
   return clip.steps.find(([s, n, w]) => s === side && n === sentence && w === word)?.[3] ?? 0;
 }
 
@@ -109,15 +109,18 @@ function Tip({ text }: { text: string }) {
   );
 }
 
-function Pane({ lang, moment, onPick }: {
+/** One language's sentences, or with `only` just that one, as word buttons when `onPick` is given */
+export function Pane({ lang, moment, onPick, only }: {
   lang: Lang;
   moment: Moment;
   onPick?: (moment: Moment) => void;
+  only?: number;
 }) {
   const active = lang === moment.side;
   const group = BOOK[moment.side][moment.sentence]?.[moment.word]?.group ?? null;
 
   return BOOK[lang].map((words, sentence) => {
+    if (only !== undefined && sentence !== only) return null;
     const current = sentence === moment.sentence;
     return (
       <Fragment key={sentence}>

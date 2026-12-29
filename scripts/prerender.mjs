@@ -1,9 +1,10 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { createElement } from "react";
 import { renderToString } from "react-dom/server";
-import { Articles, Books, Documents, Home, Languages, Learn, Mac, Presets, Reader, Study, Translations, blanks, built, copyFor, NAMES, path } from "../dist-ssr/entry-server.js";
+import { Articles, Books, Compare, CompareReader, Documents, Home, HUB, HUB_HEAD, Languages, Learn, Mac, NAMED, Presets, Reader, READERS, Study, Translations, blanks, built, copyFor, NAMES, path } from "../dist-ssr/entry-server.js";
 
 const SITE = "https://libratory.dev";
+const url = (route) => new URL(route, SITE).href;
 
 // A page with a topic is also built in every other language src/languages.ts lists for it, from the English shell
 const PAGES = [
@@ -18,9 +19,56 @@ const PAGES = [
   { route: "/books/", page: Books },
   { route: "/presets/", page: Presets, topic: "presets" },
   { route: "/translations/", page: Translations, topic: "translations" },
+  ...comparePages(),
 ];
 
-const url = (route) => new URL(route, SITE).href;
+
+/** The comparison hub, and while it may name other readers, a page per reader; each carries its own head tags */
+function comparePages() {
+  const hub = "/compare/";
+  const head = NAMED ? HUB_HEAD.named : HUB_HEAD.plain;
+  const faq = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${url(hub)}#webpage`,
+    url: url(hub),
+    name: head.title,
+    description: head.description,
+    publisher: { "@id": `${SITE}/#organization` },
+    mainEntity: {
+      "@type": "FAQPage",
+      mainEntity: HUB.answers.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+    },
+  };
+  const readers = NAMED ? Object.entries(READERS).map(([reader, page]) => ({
+    route: `${hub}${reader}/`,
+    page: CompareReader,
+    props: { reader },
+    head: page,
+    data: {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Compare", item: url(hub) },
+        { "@type": "ListItem", position: 2, name: page.heading, item: url(`${hub}${reader}/`) },
+      ],
+    },
+  })) : [];
+  return [{ route: hub, page: Compare, head, data: faq }, ...readers];
+}
+
+/** An English page whose title, description and structured data come from its content file */
+function retitle(shell, { title, description }, data, file) {
+  let html = swap(shell, /<title>[^<]*<\/title>/, `<title>${escape(title)}</title>`, file);
+  const tags = [["name", "description", description], ["property", "og:title", title], ["property", "og:description", description], ["name", "twitter:title", title], ["name", "twitter:description", description]];
+  for (const [attribute, key, value] of tags) {
+    html = swap(html, new RegExp(`<meta ${attribute}="${key}" content="[^"]*" />`), `<meta ${attribute}="${key}" content="${escape(value)}" />`, file);
+  }
+  // Escaped, a < in the text cannot close the script early
+  const json = JSON.stringify(data, null, 2).replaceAll("<", "\\u003c").replaceAll("\n", "\n    ");
+  return swap(html, /<\/head>/, `  <script type="application/ld+json">\n    ${json}\n    </script>\n  </head>`, file);
+}
+
 const escape = (text) => text.replaceAll("&", "&amp;").replaceAll('"', "&quot;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
 
 /** The same page in each language it is built in, and x-default at the English one */
@@ -58,7 +106,7 @@ function localize(shell, topic, language, file) {
 }
 
 const sitemapEntries = [];
-for (const { route, page, topic } of PAGES) {
+for (const { route, page, topic, props = null, head, data } of PAGES) {
   const shell = await readFile(`dist${route}index.html`, "utf8");
   if (topic && path(topic, "en") !== route) throw new Error(`${route}: src/languages.ts puts ${topic} at ${path(topic, "en")}`);
 
@@ -69,9 +117,9 @@ for (const { route, page, topic } of PAGES) {
       const missing = blanks(topic, language);
       if (missing.length) throw new Error(`${target}: empty ${missing.join(", ")}`);
     }
-    const html = topic ? localize(shell, topic, language, file) : shell;
+    const html = topic ? localize(shell, topic, language, file) : head ? retitle(shell, head, data, file) : shell;
     // renderToString, not renderToStaticMarkup: hydration needs the text-node markers
-    const markup = renderToString(createElement(page, topic ? { language } : null));
+    const markup = renderToString(createElement(page, topic ? { language } : props));
     // The bundle stays: the live demos hydrate over this markup
     const prerendered = html.replace('<div id="root"></div>', `<div id="root">${markup}</div>`);
     // A shell whose root div moved would otherwise ship un-prerendered on a green build
