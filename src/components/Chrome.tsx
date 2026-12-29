@@ -94,6 +94,9 @@ function columnOf(href: string): Column {
   return "listen";
 }
 
+// Every page's footer leads to the comparison page
+const COMPARE: Link = { href: "/compare/", label: "Compare" };
+
 export function Footer({ links, twins = [], note = DISCLAIMER, social = SOCIAL_LABELS, headings = FOOTER_HEADINGS }: {
   links: Link[];
   twins?: Twin[];
@@ -101,7 +104,8 @@ export function Footer({ links, twins = [], note = DISCLAIMER, social = SOCIAL_L
   social?: SocialLabels;
   headings?: FooterHeadings;
 }) {
-  const columns = COLUMNS.map((column) => ({ column, links: links.filter((link) => columnOf(link.href) === column) })).filter((group) => group.links.length);
+  const all = links.some((link) => link.href === COMPARE.href) ? links : [...links, COMPARE];
+  const columns = COLUMNS.map((column) => ({ column, links: all.filter((link) => columnOf(link.href) === column) })).filter((group) => group.links.length);
 
   return (
     <footer className="border-t border-edge">

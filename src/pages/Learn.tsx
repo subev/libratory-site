@@ -91,6 +91,7 @@ export function Learn() {
           sub="Set it up the way you would in the app, then press play."
         >
           <SentencePairs />
+          <p className="mt-6"><a href="/compare/" className="text-brass hover:text-ember-bright">One sentence, heard two ways</a></p>
         </Section>
 
         <Section title="Words you want to keep" lead="Every word in the book is linked to its twin in the translation.">
