@@ -160,7 +160,13 @@ export function Reader() {
             <M4bPhone />
             <MarksPhone />
           </div>
-          <div className="mt-12 grid gap-8 sm:grid-cols-2">
+          <div className="mt-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="border-l border-edge pl-5">
+              <h3 className="text-xl">It remembers what you heard, not where you stopped.</h3>
+              <p className="mt-2 text-ink-muted">
+                Skip to chapter nine and the bar does not pretend you read the first eight. Every page you have heard is marked; the ones you jumped over stay empty.
+              </p>
+            </div>
             <div className="border-l border-edge pl-5">
               <h3 className="text-xl">Free classics</h3>
               <p className="mt-2 text-ink-muted">
