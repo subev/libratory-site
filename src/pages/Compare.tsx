@@ -2,7 +2,7 @@ import { APP_STORE, Button, Footer, Nav, Section } from "../components/Chrome.ts
 import { Behind, Legend, MarkTable, Sources, useOpened } from "../components/Marks.tsx";
 import { Rich } from "../components/Rich.tsx";
 import { Back, Phone, SayItBack, Sheet, useNovember } from "../components/November.tsx";
-import { BESIDE, HUB, NAMED, PRODUCTS, READERS, TABLES } from "../content/compare.ts";
+import { BESIDE, HUB, NAMED, PRODUCTS, READERS, TABLES, UPDATED } from "../content/compare.ts";
 
 export const PITCH = [
   { href: "/presets/", label: "Retell" },
@@ -101,7 +101,8 @@ function Beside() {
         <h2 className="text-3xl tracking-tight sm:text-4xl">{BESIDE.title}</h2>
         <div className="mt-6"><Paragraphs lines={BESIDE.body} /></div>
         <p className="mt-6 max-w-3xl text-ink-muted italic">{BESIDE.checked}</p>
-        <div className="mt-6"><Legend /></div>
+        <p className="mt-6 font-semibold text-ink-secondary">{UPDATED}</p>
+        <div className="mt-2"><Legend /></div>
 
         {TABLES.map((table) => (
           <div key={table.id} className="mt-12">

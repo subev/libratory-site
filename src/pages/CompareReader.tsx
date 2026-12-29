@@ -1,7 +1,7 @@
 import { APP_STORE, Button, Footer, Nav } from "../components/Chrome.tsx";
 import { MarkTable, Quoted, useOpened } from "../components/Marks.tsx";
 import { Rich } from "../components/Rich.tsx";
-import { HUB, NAMES, ONE, READERS, TABLES, type Reader } from "../content/compare.ts";
+import { HUB, NAMES, ONE, READERS, TABLES, UPDATED, type Reader } from "../content/compare.ts";
 import { FOOT, PITCH, STORE } from "./Compare.tsx";
 
 /** Libratory beside one reader: the maker's own sentences, then every row of the hub's tables for the two */
@@ -22,7 +22,8 @@ export function CompareReader({ reader }: { reader: Reader }) {
           {page.own.map((line) => <li key={line}><Quoted text={line} /></li>)}
         </ul>
 
-        <div className="mt-12">
+        <p className="mt-12 font-semibold text-ink-secondary">{UPDATED}</p>
+        <div className="mt-3">
           <MarkTable id={reader} label={page.heading} groups={TABLES} products={["libratory", reader]} opened={opened} onOpen={setOpened} />
         </div>
 

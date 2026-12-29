@@ -7,6 +7,9 @@ export const NAMED = true;
 /** The day every mark and quotation was checked; each line that dates them reads it from here */
 export const CHECKED = "29 December 2026";
 
+/** Shown with the tables, on the hub and on each reader's page */
+export const UPDATED = `Last updated: ${CHECKED}`;
+
 export type Head = { title: string; description: string };
 
 /** The hub's head tags: the named pair only while NAMED is on. Kept apart from HUB so no page bundle carries a name. */
@@ -395,7 +398,7 @@ export const TABLES: Table[] = [
         id: "training",
         label: "Your pages are not used to train AI",
         cells: {
-          libratory: { mark: "◐", words: "depends on the provider you allow", detail: `Reading as printed sends nothing. For the online features: "We do not promise zero retention or account-specific exclusion from provider training where those settings have not been verified." [lip]` },
+          libratory: { mark: "◐", words: "you pick the company and see its terms first", detail: `Reading as printed sends nothing. For the online features you choose the company, one by one: "The app identifies the recipient, purpose, information sent, and provider training and retention disclosures before you allow it." They are not all alike: "We do not promise zero retention or account-specific exclusion from provider training where those settings have not been verified." Of one of them the page says: "Treat submitted content as potentially retained, reviewed or used under the DeepSeek Open Platform terms" [lip]` },
           speechify: { mark: "◐", words: "providers: no; its own use not said", detail: `Of its outside AI providers: "none may use it to train its AI models". Of itself, it may view User Content "to improve our algorithms" [sp7]` },
           naturalreader: { mark: "✓", detail: `"NaturalSoft does not use customer-provided content or output to train NaturalSoft or third-party AI models." [nr6]` },
           elevenreader: { mark: "◐", words: "unless you opt out", detail: `"We use your personal information to research, build, test, train and improve our AI models." "Both inputs and outputs can include personal information." "you can opt out of our use of your personal information for training at any time" [el5]` },
