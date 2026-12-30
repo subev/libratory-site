@@ -25,7 +25,7 @@ export function Languages() {
     >
       <Columns columns={COLUMNS} />
       <Small>The app's own menus are in English.</Small>
-      <Small><a href="/compare/" className="text-brass hover:text-ember-bright">One sentence, heard two ways</a></Small>
+      <Small><a href="/compare/" className="text-brass hover:text-ember-bright">Compare eight iPhone readers</a></Small>
     </Landing>
   );
 }

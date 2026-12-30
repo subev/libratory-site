@@ -1,6 +1,5 @@
 import { Fragment, useEffect, useRef, useState } from "react";
-import { MARKS, NAMES, SOURCES, type Glyph, type Product, type Row, type Table } from "../content/compare.ts";
-import { Icon } from "./Icon.tsx";
+import { BESIDE, MARKS, NAMES, SOURCES, type Glyph, type Product, type Row, type Table } from "../content/compare.ts";
 import { Rich } from "./Rich.tsx";
 
 /** Inline markup whose [key]s are the sources the marks were read on */
@@ -41,8 +40,8 @@ export function useOpened() {
   return useState<Opened>(null);
 }
 
-/** One or more of the content's tables as marks; each cell opens its line from "Behind each mark" */
-export function MarkTable({ id, label, groups, products, opened, onOpen }: {
+/** One or more of the content's tables as marks; each cell opens its evidence under its row */
+export function MarkTable({ id, label, groups, products, opened, onOpen, shown }: {
   id: string;
   /** What the table is called, for the scrolling box's name */
   label: string;
@@ -51,11 +50,12 @@ export function MarkTable({ id, label, groups, products, opened, onOpen }: {
   products: readonly Product[];
   opened: Opened;
   onOpen: (opened: Opened) => void;
+  /** Below the lg breakpoint only Libratory and this column show; the rest stay in the markup */
+  shown?: Product;
 }) {
   const cells = useRef(new Map<string, HTMLButtonElement>());
-  const rows = groups.flatMap((group) => group.rows.map((row) => ({ row, full: group.ours === "full" })));
-  const open = opened ? rows.find(({ row }) => row.id === opened.row) : undefined;
-  const panelId = `${id}-line`;
+  const hide = (product: Product) => (shown && product !== "libratory" && product !== shown ? "max-lg:hidden" : "");
+  const wide = shown ? "lg:min-w-[60rem]" : products.length > 3 ? "min-w-[60rem]" : "";
 
   const close = () => {
     if (!opened) return;
@@ -65,30 +65,30 @@ export function MarkTable({ id, label, groups, products, opened, onOpen }: {
   };
 
   return (
-    <div>
-      <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto overscroll-x-contain rounded-sm border border-edge focus-visible:outline-2 focus-visible:outline-brass">
-        <table className={`w-full border-collapse text-left ${products.length > 3 ? "min-w-[60rem]" : ""}`}>
-          <thead>
-            <tr className="border-b border-edge-strong">
-              <td className="sticky left-0 z-[1] bg-page" />
-              {products.map((product) => (
-                <th key={product} scope="col" className={`px-2 py-3 text-center align-bottom font-display text-[0.95rem] font-semibold ${product === "libratory" ? "text-brass" : "text-ink-secondary"}`}>
-                  {NAMES[product]}
+    <div role="region" aria-label={label} tabIndex={0} className="relative overflow-x-auto overscroll-x-contain rounded-sm border border-edge focus-visible:outline-2 focus-visible:outline-brass">
+      <table className={`w-full border-collapse text-left ${wide}`}>
+        <thead>
+          <tr className="border-b border-edge-strong">
+            <td className="sticky left-0 z-[1] bg-page" />
+            {products.map((product) => (
+              <th key={product} scope="col" className={`px-2 py-3 text-center align-bottom font-display text-[0.95rem] font-semibold ${product === "libratory" ? "text-brass" : "text-ink-secondary"} ${hide(product)}`}>
+                {NAMES[product]}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        {groups.map((group) => (
+          <tbody key={group.id}>
+            {groups.length > 1 ? (
+              <tr className="border-b border-edge">
+                <th scope="colgroup" colSpan={products.length + 1} className="bg-raised px-3 pt-5 pb-2 font-display text-base font-semibold text-ink">
+                  <span className="sticky left-3">{group.title}</span>
                 </th>
-              ))}
-            </tr>
-          </thead>
-          {groups.map((group) => (
-            <tbody key={group.id}>
-              {groups.length > 1 ? (
-                <tr className="border-b border-edge">
-                  <th scope="colgroup" colSpan={products.length + 1} className="bg-raised px-3 pt-5 pb-2 font-display text-base font-semibold text-ink">
-                    <span className="sticky left-3">{group.title}</span>
-                  </th>
-                </tr>
-              ) : null}
-              {group.rows.map((row) => (
-                <tr key={row.id} className="border-b border-edge last:border-b-0">
+              </tr>
+            ) : null}
+            {group.rows.map((row) => (
+              <Fragment key={row.id}>
+                <tr className="border-b border-edge last:border-b-0">
                   <th scope="row" className="sticky left-0 z-[1] w-[9.5rem] min-w-[8rem] bg-page px-3 py-3 align-top text-[0.9rem]/snug font-normal text-ink-secondary sm:w-[14rem]">
                     {row.label}
                   </th>
@@ -97,7 +97,7 @@ export function MarkTable({ id, label, groups, products, opened, onOpen }: {
                     const isOpen = opened?.row === row.id && opened.product === product;
                     const full = group.ours === "full" && product === "libratory";
                     return (
-                      <td key={product} className={`p-1 align-top ${full ? "sm:min-w-[13rem]" : ""}`}>
+                      <td key={product} className={`p-1 align-top ${full ? "sm:min-w-[13rem]" : ""} ${hide(product)}`}>
                         <button
                           type="button"
                           ref={(node) => {
@@ -106,7 +106,7 @@ export function MarkTable({ id, label, groups, products, opened, onOpen }: {
                             else cells.current.delete(key);
                           }}
                           aria-expanded={isOpen}
-                          aria-controls={isOpen ? panelId : undefined}
+                          aria-controls={`${id}-${row.id}-${product}`}
                           onClick={() => onOpen(isOpen ? null : { row: row.id, product })}
                           className={`flex min-h-11 w-full cursor-pointer flex-col items-center rounded-sm px-1.5 py-2 text-center transition-colors focus-visible:outline-2 focus-visible:outline-brass ${
                             isOpen ? "bg-ember/15 ring-1 ring-ember" : "hover:bg-inset"
@@ -121,89 +121,50 @@ export function MarkTable({ id, label, groups, products, opened, onOpen }: {
                     );
                   })}
                 </tr>
-              ))}
-            </tbody>
-          ))}
-        </table>
-      </div>
-      {open && opened ? <Line id={panelId} row={open.row} product={opened.product} onClose={close} /> : null}
+                <tr hidden={opened?.row !== row.id} className="border-b border-edge bg-raised">
+                  <td colSpan={products.length + 1} className="p-0">
+                    {products.map((product) => (
+                      <Evidence key={product} id={`${id}-${row.id}-${product}`} row={row} product={product} open={opened?.row === row.id && opened.product === product} onClose={close} />
+                    ))}
+                  </td>
+                </tr>
+              </Fragment>
+            ))}
+          </tbody>
+        ))}
+      </table>
     </div>
   );
 }
 
-/** The opened cell's line: a sheet along the bottom of the window, so it is in view wherever the cell was */
-function Line({ id, row, product, onClose }: { id: string; row: Row; product: Product; onClose: () => void }) {
+/** A cell's evidence, in the markup from the start and shown under its row while the cell is open */
+function Evidence({ id, row, product, open, onClose }: { id: string; row: Row; product: Product; open: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   const cell = row.cells[product];
 
   useEffect(() => {
-    ref.current?.focus({ preventScroll: true });
-  }, [row.id, product]);
+    if (open) ref.current?.focus();
+  }, [open]);
 
   useEffect(() => {
+    if (!open) return;
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") onClose();
     };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [onClose]);
+  }, [open, onClose]);
 
   return (
-    <div className="fixed inset-x-0 bottom-0 z-30 px-3 pb-3 sm:px-6 sm:pb-6">
-      <div
-        ref={ref}
-        id={id}
-        role="region"
-        aria-label={`${NAMES[product]}: ${row.label}`}
-        tabIndex={-1}
-        className="mx-auto max-w-3xl rounded-md border border-edge-strong bg-raised p-5 pr-14 shadow-[0_-10px_40px_rgba(0,0,0,0.55)] outline-none sm:p-6 sm:pr-16"
-      >
-        <p className="text-[0.8rem] tracking-wide text-ink-faint">{row.label}</p>
-        <p className="mt-2 text-ink-secondary">
-          <strong className="font-semibold text-ink">{NAMES[product]}</strong> <Mark glyph={cell.mark} />: <Quoted text={cell.detail} />
-        </p>
-        <button
-          type="button"
-          onClick={onClose}
-          aria-label="Close"
-          className="absolute top-3 right-3 flex size-11 items-center justify-center rounded-sm text-ink-muted transition-colors hover:text-brass focus-visible:outline-2 focus-visible:outline-brass sm:top-4 sm:right-4"
-        >
-          <Icon name="x" className="size-5" />
+    <div ref={ref} id={id} hidden={!open} role="region" aria-label={`${NAMES[product]}: ${row.label}`} tabIndex={-1} className="max-w-3xl px-4 py-4 outline-none sm:px-5">
+      <p className="text-[0.8rem] tracking-wide text-ink-faint">{NAMES[product]} · {row.label}</p>
+      <p className="mt-2 text-ink-secondary"><Mark glyph={cell.mark} /> <Quoted text={cell.detail} /></p>
+      <div className="mt-3 flex items-center justify-between gap-4 text-[0.85rem]">
+        <span className="text-ink-faint">{BESIDE.read}</span>
+        <button type="button" onClick={onClose} className="min-h-11 cursor-pointer rounded-sm px-3 text-ink-muted transition-colors hover:text-brass focus-visible:outline-2 focus-visible:outline-brass">
+          {BESIDE.close}
         </button>
       </div>
     </div>
-  );
-}
-
-/** "Behind each mark" in full: what the cells open, printed for readers without script and for search */
-export function Behind({ tables, products }: { tables: Table[]; products: readonly Product[] }) {
-  return (
-    <div className="grid gap-8">
-      {tables.flatMap((table) => table.rows).map((row) => (
-        <div key={row.id}>
-          <h4 className="font-display text-lg font-semibold">{row.label}</h4>
-          <ul className="mt-3 grid gap-2 text-ink-muted">
-            {products.map((product) => (
-              <li key={product}>
-                <span className="text-ink-secondary">{NAMES[product]}</span> <Mark glyph={row.cells[product].mark} />: <Quoted text={row.cells[product].detail} />
-              </li>
-            ))}
-          </ul>
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export function Sources() {
-  return (
-    <ul className="grid gap-2 text-[0.95rem] text-ink-muted">
-      {Object.entries(SOURCES).map(([key, source]) => (
-        <li key={key} className="break-words">
-          {source.label ? <Fragment>{source.label}: </Fragment> : null}
-          <a href={source.href} rel="nofollow noopener" target="_blank" className="break-all text-brass hover:text-ember-bright">{source.href}</a>
-        </li>
-      ))}
-    </ul>
   );
 }

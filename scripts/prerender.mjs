@@ -27,6 +27,7 @@ const PAGES = [
 function comparePages() {
   const hub = "/compare/";
   const head = NAMED ? HUB_HEAD.named : HUB_HEAD.plain;
+  // The short answers are on the page only in the unnamed demo, so only it claims them
   const faq = {
     "@context": "https://schema.org",
     "@type": "WebPage",
@@ -35,10 +36,12 @@ function comparePages() {
     name: head.title,
     description: head.description,
     publisher: { "@id": `${SITE}/#organization` },
-    mainEntity: {
-      "@type": "FAQPage",
-      mainEntity: HUB.answers.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
-    },
+    ...(NAMED ? {} : {
+      mainEntity: {
+        "@type": "FAQPage",
+        mainEntity: HUB.answers.items.map((item) => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })),
+      },
+    }),
   };
   const readers = NAMED ? Object.entries(READERS).map(([reader, page]) => ({
     route: `${hub}${reader}/`,

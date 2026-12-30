@@ -1,8 +1,9 @@
+import { useState } from "react";
 import { APP_STORE, Button, Footer, Nav, Section } from "../components/Chrome.tsx";
-import { Behind, Legend, MarkTable, Sources, useOpened } from "../components/Marks.tsx";
+import { Legend, MarkTable, useOpened } from "../components/Marks.tsx";
 import { Rich } from "../components/Rich.tsx";
 import { Back, Phone, SayItBack, Sheet, useNovember } from "../components/November.tsx";
-import { BESIDE, HUB, NAMED, PRODUCTS, READERS, TABLES, UPDATED } from "../content/compare.ts";
+import { BESIDE, HUB, NAMED, NAMES, PRODUCTS, READERS, TABLES, type Reader } from "../content/compare.ts";
 
 export const PITCH = [
   { href: "/presets/", label: "Retell" },
@@ -25,7 +26,12 @@ export function Paragraphs({ lines }: { lines: string[] }) {
   );
 }
 
+/** Named, the hub is the tables; unnamed, it is the two-language demo */
 export function Compare() {
+  return NAMED ? <Tables /> : <Demo />;
+}
+
+function Demo() {
   const demo = useNovember();
   const { find, hear, turn, own, answers } = HUB;
 
@@ -84,54 +90,51 @@ export function Compare() {
             ))}
           </div>
         </Section>
-
-        {NAMED ? <Beside /> : null}
       </main>
       <Footer links={FOOT} />
     </>
   );
 }
 
-function Beside() {
+const RIVALS = PRODUCTS.filter((product): product is Reader => product !== "libratory");
+
+function Tables() {
   const [opened, setOpened] = useOpened();
+  const [rival, setRival] = useState<Reader>("speechify");
 
   return (
-    <section className="mx-auto max-w-7xl px-6 py-12 sm:py-16">
-      <div className="rule-double pt-10">
-        <h2 className="text-3xl tracking-tight sm:text-4xl">{BESIDE.title}</h2>
-        <div className="mt-6"><Paragraphs lines={BESIDE.body} /></div>
-        <p className="mt-6 max-w-3xl text-ink-muted italic">{BESIDE.checked}</p>
-        <p className="mt-6 font-semibold text-ink-secondary">{UPDATED}</p>
-        <div className="mt-2"><Legend /></div>
+    <>
+      <Nav links={PITCH} store={STORE} />
+      <main className="mx-auto max-w-7xl px-6 pt-8 pb-16 sm:pt-12">
+        <h1 className="text-[clamp(1.9rem,4.6vw,3.1rem)] leading-[1.1] font-semibold tracking-tight">{BESIDE.heading}</h1>
+        <p className="mt-3 max-w-2xl text-lg text-ink-secondary">{BESIDE.line}</p>
+        <div className="mt-6 flex flex-wrap items-center justify-between gap-x-8 gap-y-3">
+          <Legend />
+          <label className="flex items-center gap-3 text-ink-secondary lg:hidden">
+            {BESIDE.pick}
+            <select value={rival} onChange={(event) => setRival(event.target.value as Reader)} className="min-h-11 rounded-sm border border-edge-strong bg-raised px-3 text-ink">
+              {RIVALS.map((reader) => <option key={reader} value={reader}>{NAMES[reader]}</option>)}
+            </select>
+          </label>
+        </div>
 
         {TABLES.map((table) => (
-          <div key={table.id} className="mt-12">
-            <h3 className="text-2xl tracking-tight">{table.title}</h3>
-            {table.intro ? <p className="mt-3 max-w-3xl text-ink-muted">{table.intro}</p> : null}
-            <div className="mt-5">
-              <MarkTable id={table.id} label={table.title} groups={[table]} products={PRODUCTS} opened={opened} onOpen={setOpened} />
+          <section key={table.id} className="mt-10">
+            <h2 className="text-2xl tracking-tight">{table.title}</h2>
+            <div className="mt-4">
+              <MarkTable id={table.id} label={table.title} groups={[table]} products={PRODUCTS} opened={opened} onOpen={setOpened} shown={rival} />
             </div>
-          </div>
+          </section>
         ))}
 
-        <div className="mt-8"><Legend /></div>
-        <p className="mt-6 max-w-3xl text-ink-secondary">{BESIDE.wrong}</p>
-
-        <h3 className="mt-14 text-2xl tracking-tight">{BESIDE.one}</h3>
-        <ul className="mt-4 grid gap-2 text-lg">
+        <ul className="mt-12 grid gap-2 text-lg">
           {Object.entries(READERS).map(([slug, reader]) => (
             <li key={slug}><a href={`/compare/${slug}/`} className="text-brass hover:text-ember-bright">{reader.heading}</a></li>
           ))}
         </ul>
-
-        <h3 className="mt-14 text-2xl tracking-tight">{BESIDE.behind.title}</h3>
-        <p className="mt-3 max-w-3xl text-ink-muted">{BESIDE.behind.lead}</p>
-        <div className="mt-8 max-w-4xl"><Behind tables={TABLES} products={PRODUCTS} /></div>
-
-        <h3 className="mt-14 text-2xl tracking-tight">{BESIDE.where.title}</h3>
-        <p className="mt-3 text-ink-muted">{BESIDE.where.lead}</p>
-        <div className="mt-5 max-w-4xl"><Sources /></div>
-      </div>
-    </section>
+        <p className="mt-8 text-ink-muted">{BESIDE.method}</p>
+      </main>
+      <Footer links={FOOT} />
+    </>
   );
 }

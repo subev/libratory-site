@@ -22,8 +22,9 @@ pnpm build
 ## The comparison page
 
 `/compare/` and one page per other reader take every word, mark and quotation from
-`src/content/compare.ts`. Its `NAMED` switch decides whether the site names other readers: off,
-the hub stops after its short answers and the per-reader pages are neither built nor in the sitemap.
+`src/content/compare.ts`. Its `NAMED` switch decides whether the site names other readers: on, the
+hub is the comparison tables; off, it is the two-language demo with its short answers, and the
+per-reader pages are neither built nor in the sitemap.
 
 ## Other languages
 
